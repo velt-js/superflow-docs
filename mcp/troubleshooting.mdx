@@ -23,9 +23,12 @@ icon: "wrench"
     client registers itself when it connects. There are no credentials to copy.
   </Accordion>
   <Accordion title="The URL is rejected or the server never responds">
-    Check the URL is exactly `https://mcp.usesuperflow.ai/mcp`, including the
+    Check the URL is exactly `https://api.usesuperflow.ai/mcp`, including the
     `/mcp` path. Some clients silently drop a trailing slash or a missing path
     and then fail with a generic connection error.
+
+    Connections set up earlier on `https://mcp.usesuperflow.ai/mcp` keep
+    working. Use `https://api.usesuperflow.ai/mcp` for new setups.
   </Accordion>
 </AccordionGroup>
 

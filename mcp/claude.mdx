@@ -23,7 +23,7 @@ Superflow works with Claude as a **custom connector**. You paste the server URL,
     Click **Add custom connector** and paste the Superflow server URL:
 
     ```
-    https://mcp.usesuperflow.ai/mcp
+    https://api.usesuperflow.ai/mcp
     ```
   </Step>
   <Step title="Sign in to Superflow">
@@ -72,7 +72,7 @@ To use an API key instead of the sign-in, add `"env": { "SUPERFLOW_API_KEY": "sf
 Add the server from your terminal:
 
 ```bash
-claude mcp add --transport http superflow https://mcp.usesuperflow.ai/mcp
+claude mcp add --transport http superflow https://api.usesuperflow.ai/mcp
 ```
 
 The first time a Superflow tool is used, Claude Code prompts you to sign in and approve scopes in your browser. Run `/mcp` inside Claude Code to check connection status or re-authenticate.
@@ -80,7 +80,7 @@ The first time a Superflow tool is used, Claude Code prompts you to sign in and 
 To skip the sign-in, send an [API key](/mcp/api-keys-and-permissions) as a bearer token:
 
 ```bash
-claude mcp add --transport http superflow https://mcp.usesuperflow.ai/mcp \
+claude mcp add --transport http superflow https://api.usesuperflow.ai/mcp \
   --header "Authorization: Bearer sf_pat_..."
 ```
 
@@ -102,7 +102,7 @@ Pass the server in the `mcp_servers` block of your request:
     {
       "type": "url",
       "name": "superflow",
-      "url": "https://mcp.usesuperflow.ai/mcp",
+      "url": "https://api.usesuperflow.ai/mcp",
       "authorization_token": "sf_pat_..."
     }
   ],
