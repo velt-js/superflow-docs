@@ -1,35 +1,71 @@
 ---
-title: "Whitelisting Rules for Content Security Policy (CSP)"
-description: "If you have a Content Security Policy (CSP) enabled in your app configuration, ensure that the following URLs are whitelisted:"
+title: "Content Security Policy (CSP)"
+description: "The sources to add to your site's Content Security Policy so the Superflow toolbar can load, sign in, sync comments, and show attachments and recordings."
 icon: "shield-halved"
 ---
 
-If you have a Content Security Policy (CSP) enabled in your app configuration, ensure that the following URLs are whitelisted:
+If your site sends a `Content-Security-Policy` header, add the sources below next to your own (`'self'` and so on). Without them, the browser blocks the toolbar.
 
-### script-src
+## What the toolbar loads
 
-- `*.velt.dev`
-- `*.api.velt.dev`
-- `*.firebaseio.com`
-- `*.googleapis.com`
-- `wss://*.firebaseio.com`
-- `wss://*.firebasedatabase.app`
+- **Script:** the install snippet loads `superflow.js` from `cdn.velt.dev`. Older installs may load it from `cdn.jsdelivr.net` instead.
+- **Backend:** `api.velt.dev`.
+- **Proxy:** by default, the toolbar routes sign-in, comments, live data, and uploads through Superflow's proxy hosts (`sf-auth`, `sf-v2db`, `sf-v1db`, and `sf-storage` on `velt.dev`). A visitor can turn the proxy off from the toolbar's **More** menu, and some projects default to proxy off. Allow both sets of hosts so the toolbar works either way.
 
-### connect-src
+## Header
 
-- `*.velt.dev`
-- `*.api.velt.dev`
-- `*.firebaseio.com` 
-- `*.googleapis.com`
-- `wss://*.firebaseio.com`
-- `wss://*.firebasedatabase.app`
+Merge each directive into the matching directive of your existing policy. This version lists exact hosts and covers the proxy both on and off.
 
-### img-src
+```text
+script-src https://cdn.velt.dev https://sf-v1db.velt.dev https://*.firebaseio.com https://*.firebasedatabase.app;
+connect-src https://api.velt.dev https://cdn.velt.dev https://sf-auth.velt.dev https://sf-v2db.velt.dev https://sf-v1db.velt.dev wss://sf-v1db.velt.dev https://sf-storage.velt.dev https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://firebasestorage.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app;
+style-src 'unsafe-inline' https://cdn.velt.dev https://fonts.googleapis.com https://firebasestorage.googleapis.com;
+font-src https://fonts.gstatic.com https://firebasestorage.googleapis.com;
+img-src data: blob: https://firebasestorage.googleapis.com https://storage.googleapis.com https://snippyly.com https://*.googleusercontent.com;
+media-src blob: https://firebasestorage.googleapis.com https://storage.googleapis.com;
+worker-src blob:;
+frame-src https://sf-v1db.velt.dev https://*.firebaseio.com https://*.firebasedatabase.app
+```
 
-- `storage.googleapis.com`
-- `firebasestorage.googleapis.com`
+If your snippet still loads from `cdn.jsdelivr.net`, add `https://cdn.jsdelivr.net` to `script-src`, or replace the snippet with the current one from your project.
 
-### media-src
+### Short form
 
-- `storage.googleapis.com`
-- `firebasestorage.googleapis.com`
+If you prefer fewer entries, this version uses wildcards and covers the same hosts.
+
+```text
+script-src https://*.velt.dev https://*.firebaseio.com https://*.firebasedatabase.app;
+connect-src https://*.velt.dev wss://*.velt.dev https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app;
+style-src 'unsafe-inline' https://*.velt.dev https://*.googleapis.com;
+font-src https://fonts.gstatic.com https://firebasestorage.googleapis.com;
+img-src data: blob: https://*.googleapis.com https://snippyly.com https://*.googleusercontent.com;
+media-src blob: https://*.googleapis.com;
+worker-src blob:;
+frame-src https://*.velt.dev https://*.firebaseio.com https://*.firebasedatabase.app
+```
+
+## Sources by directive
+
+| Directive | Sources | Why |
+|---|---|---|
+| `script-src` | `https://cdn.velt.dev`<br/>`https://sf-v1db.velt.dev`<br/>`https://*.firebaseio.com`<br/>`https://*.firebasedatabase.app` | The toolbar script and its code chunks. The live database falls back to script-tag long polling when WebSocket is blocked, through the proxy or directly. |
+| `connect-src` | `https://api.velt.dev`<br/>`https://cdn.velt.dev`<br/>`https://sf-auth.velt.dev`<br/>`https://sf-v2db.velt.dev`<br/>`https://sf-v1db.velt.dev`<br/>`wss://sf-v1db.velt.dev`<br/>`https://sf-storage.velt.dev`<br/>`https://identitytoolkit.googleapis.com`<br/>`https://securetoken.googleapis.com`<br/>`https://firestore.googleapis.com`<br/>`https://firebasestorage.googleapis.com`<br/>`https://*.firebaseio.com`<br/>`wss://*.firebaseio.com`<br/>`https://*.firebasedatabase.app`<br/>`wss://*.firebasedatabase.app` | The Superflow backend. With the proxy on: sign-in, the comments database, the live database (WebSocket), and uploads through the `sf-` hosts. With the proxy off: the same services on their Google hosts. |
+| `style-src` | `'unsafe-inline'`<br/>`https://cdn.velt.dev`<br/>`https://fonts.googleapis.com`<br/>`https://firebasestorage.googleapis.com` | Toolbar styles, which are added as `<style>` tags at runtime, and the Poppins font CSS. |
+| `font-src` | `https://fonts.gstatic.com`<br/>`https://firebasestorage.googleapis.com` | Poppins font files. |
+| `img-src` | `data:`<br/>`blob:`<br/>`https://firebasestorage.googleapis.com`<br/>`https://storage.googleapis.com`<br/>`https://snippyly.com`<br/>`https://*.googleusercontent.com` | Attachments, screenshots, emoji images, default avatars, and Google profile photos. |
+| `media-src` | `blob:`<br/>`https://firebasestorage.googleapis.com`<br/>`https://storage.googleapis.com` | Recording preview and playback. |
+| `worker-src` | `blob:` | The presence heartbeat runs in a worker built from a blob. |
+| `frame-src` | `https://sf-v1db.velt.dev`<br/>`https://*.firebaseio.com`<br/>`https://*.firebasedatabase.app` | The live database long-poll fallback uses a hidden frame. |
+
+## Proxy only, for strict networks
+
+If visitors on your site never turn the proxy off, you can drop these entries:
+
+- `https://identitytoolkit.googleapis.com`
+- `https://securetoken.googleapis.com`
+- `https://firestore.googleapis.com`
+- every `*.firebaseio.com` and `*.firebasedatabase.app` entry
+
+<Warning>
+Keep `firebasestorage.googleapis.com` and `storage.googleapis.com` even in proxy-only mode. The toolbar still loads avatars, its font, and files uploaded before the switch from those hosts.
+</Warning>
