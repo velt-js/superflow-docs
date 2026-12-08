@@ -249,6 +249,7 @@
               "Integrations/how-to-integrate-with-clickup",
               "Integrations/how-to-integrate-with-monday",
               "Integrations/how-to-integrate-with-vercel",
+              "Integrations/how-to-trigger-workflows-from-github",
               "Integrations/how-to-use-webhooks"
             ]
           }

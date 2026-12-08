@@ -288,6 +288,10 @@ All calls are `POST` with the headers `x-velt-api-key` and `x-velt-auth-token`, 
 
 If your software factory prefers direct API calls, or you use a different tracker, the same engine is fully drivable over REST. Jira Automation is just one possible client.
 
+<Tip>
+To start a workflow on every push to a repository without writing any glue, use the built-in GitHub trigger. See [How to trigger workflows from GitHub](/Integrations/how-to-trigger-workflows-from-github).
+</Tip>
+
 | Call | Use |
 | :---- | :---- |
 | `POST /v2/workflow/executions/dispatch` | Start a QA pass; set `correlationId` to your ticket id and pass the checklist + URL in `triggerContext` |
@@ -348,4 +352,5 @@ If your software factory prefers direct API calls, or you use a different tracke
 <CardGroup cols={2}>
   <Card title="Create a new agent" icon="wand-magic-sparkles" href="/agents/how-to-create-a-new-agent" horizontal />
   <Card title="Run an agent from the Agents tab" icon="play" href="/agents/how-to-run-an-agent-from-the-agents-tab" horizontal />
+  <Card title="Trigger workflows from GitHub" icon="github" href="/Integrations/how-to-trigger-workflows-from-github" horizontal />
 </CardGroup>

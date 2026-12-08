@@ -1,0 +1,214 @@
+---
+title: "How to Trigger Workflows from GitHub"
+description: "Connect a GitHub repository to a Superflow workflow so every push runs your agents against the website you choose."
+icon: "github"
+---
+
+In this article, you will learn how to connect GitHub to a Superflow **workflow**, so that a push to your repository automatically runs checks on the website you choose.
+
+You build a workflow whose trigger is **On GitHub**. You link it to your repositories through the Superflow GitHub App and add the agents you want to run. From then on, every push to those repositories starts a run. The agents review the selected project's site, the run shows up in **History**, and findings are pinned to the page as comments.
+
+## How it works
+
+You install the Superflow GitHub App once, and it sends events from all the repositories you give it access to. There are no webhook URLs or secrets to paste into each repository, and no CI YAML to edit.
+
+| Step | What you do | How often |
+| :---- | :---- | :---- |
+| **Connect** | Install the Superflow GitHub App on your GitHub account or organization and pick its repositories | Once per GitHub account or organization |
+| **Bind** | While building a workflow, choose the installation and, optionally, narrow it to specific repositories and events | Once per workflow |
+| **Run** | Nothing. Every matching event starts the workflow automatically | Every event |
+
+A single installation can feed any number of workflows. Each workflow has its own repository and event filters, so one push can start several workflows, for example a grammar check on the marketing site and an accessibility check on the docs.
+
+<Note>
+Agent workflows are currently in **Beta**. Each run executes its agents against your site and consumes credits from your workspace balance.
+</Note>
+
+## What you need
+
+- A Superflow workspace with the site you want checked added as a **project**. The agents review that project's URL.
+- A GitHub account, or admin access to the GitHub organization that owns the repository, so you can install a GitHub App on it.
+- A site that is reachable over the public internet, so the agents can load it.
+
+## 1) Open Workflows
+
+Click your name in the bottom-left corner of Superflow and select **Workflows**. You can also go to **Settings** → **Workflows**.
+
+The Workflows page has two main tabs:
+
+- **Workflows**: every workflow in your workspace, with its status and scope (the project it runs on).
+- **History**: every run of those workflows.
+
+## 2) Create a new workflow
+
+Click **New workflow**. The editor opens with a starter workflow:
+
+**Trigger** (On user click) → **Agent** → **Manual review** → **On approval** / **On rejection**
+
+<Frame>
+![The new workflow canvas with Trigger, Agent and Manual review nodes](/images/integrations/how-to-trigger-workflows-from-github/1-new-workflow.png)
+</Frame>
+
+Click any node to open its settings panel on the right. To delete a node you don't need, click the trash icon in its panel. A minimal GitHub-triggered workflow is just a **Trigger** and one **Agent**.
+
+The toolbar at the bottom of the canvas adds more nodes: **Trigger**, **Agent**, **Manual review**, **Webhooks**, **Notification**, **Send to integration**, and **Group nodes**.
+
+## 3) Set the trigger to GitHub
+
+Click the **Trigger** node, then set:
+
+1. **Select project**: the website to check. Pick a specific project, or **All projects** to run across every project in the workspace.
+2. **When to start**: choose **Connected app**.
+
+| When to start | Starts the workflow when… |
+| :---- | :---- |
+| **Webhook** | An external system POSTs to an inbound URL |
+| **Schedule** | A recurring cron schedule fires |
+| **Connected app** | An app you installed, or an account you connected, sends an event. GitHub is set up here. |
+| **Manual click** | Your app dispatches the workflow (the default) |
+
+<Frame>
+![The When to start menu with Webhook, Schedule, Connected app and Manual click](/images/integrations/how-to-trigger-workflows-from-github/2-when-to-start.png)
+</Frame>
+
+3. **Provider**: choose **GitHub**. The trigger node now reads **On GitHub**.
+
+## 4) Connect GitHub
+
+If you haven't connected GitHub yet, the **Installation** field reads *No GitHub installs connected yet*. Click **Connect GitHub**.
+
+<Frame>
+![The trigger panel with Provider set to GitHub and the Connect GitHub button](/images/integrations/how-to-trigger-workflows-from-github/3-connect-github.png)
+</Frame>
+
+A GitHub window opens and asks where to install the Superflow GitHub App:
+
+1. Choose the personal account or organization that owns the repository. If the app is already installed there, click **Configure** to change it.
+2. If GitHub asks you to confirm access, enter your verification code.
+3. Under **Repository access**, choose **All repositories**, or **Only select repositories** and pick the repositories that should trigger checks.
+4. Click **Save**, then close the GitHub window.
+
+GitHub shows the permissions the app requests, including read access to checks, code, commit statuses, deployments, metadata and pull requests.
+
+You only do this once per GitHub account or organization. If you chose **All repositories**, repositories you create later are covered automatically. If you chose **Only select repositories**, add new repositories to that list in the app's settings on GitHub.
+
+Back in Superflow, open the **Installation** dropdown and choose the GitHub installation you just connected. Every connected installation is listed with the date it was connected, and any later workflow can reuse it without reconnecting. To add another GitHub account or organization, click **Connect another…**.
+
+<Frame>
+![The trigger panel with a GitHub installation selected](/images/integrations/how-to-trigger-workflows-from-github/4-installation.png)
+</Frame>
+
+## 5) Choose which repositories and events start a run (optional)
+
+The trigger has two optional filters:
+
+- **Repository allowlist**: comma-separated `org/repo` names, for example `acme/web, acme/api`. Leave it empty to accept every repository the installation can see.
+- **Allowed events**: comma-separated GitHub webhook event names, for example `push`, `deployment_status` or `check_run`. Leave it empty to accept every event.
+
+Events that don't match the filters are skipped silently. They don't create a run, so you won't see them in **History**.
+
+<Warning>
+The **Allowed events** field shows `deployment_status, check_run` as a placeholder. If you fill it in, include `push`, or pushes will be ignored. Leave it empty to run on every event.
+</Warning>
+
+## 6) Pick the agent to run
+
+Click the **Agent** node and configure it:
+
+- **Select agent**: choose a built-in agent (such as Accessibility Checker, AI Visibility, Consistency Checker, Grammar Check, Image Inspector or JSON-LD Validator) or one of your own [custom agents](/agents/how-to-create-a-new-agent). The agent runs on the project URL you picked in the trigger.
+- **Required inputs**: the panel shows how many inputs the agent needs. Built-in agents like Grammar Check need none.
+- **Run on all pages**: choose **Yes** to check every page of the project, or **No** to check only the project URL.
+- **Retry time limit**: how long Superflow keeps retrying the agent before giving up (30 minutes by default).
+- **Display name** and **Description** (optional): a label for the node on the canvas.
+
+<Frame>
+![The Agent panel with Grammar Check selected](/images/integrations/how-to-trigger-workflows-from-github/5-agent.png)
+</Frame>
+
+To run more than one check on each push, add more **Agent** nodes from the bottom toolbar.
+
+## 7) Name and save the workflow
+
+Click the **New Workflow** title at the top-left of the editor and give the workflow a name. Then click **Save**.
+
+A *Workflow definition created* confirmation appears, and the workflow is listed on the **Workflows** tab as **Active**, with the selected project as its scope.
+
+<Note>
+The link between the workflow and your GitHub installation is created when you save. A workflow that hasn't been saved won't run on a push. When you save, Superflow also checks that the installation was connected from your own workspace. A workflow can never be bound to another workspace's GitHub installation.
+</Note>
+
+## 8) Push a change
+
+Push a commit to one of the allowed repositories. Superflow receives the event from GitHub and starts a run.
+
+Open the **History** tab. The run appears with status **Running** and the project it is checking.
+
+<Frame>
+![The History tab with a running workflow](/images/integrations/how-to-trigger-workflows-from-github/6-history.png)
+</Frame>
+
+Click the run to open its details:
+
+- **Started**, **Completed** and **Triggered by** at the top.
+- The workflow canvas, with each node's live status. Click an agent node to see whether it is **Pending**, has finished, or has failed.
+- Three tabs: **Pending approvals** (Manual review steps waiting on someone), **Timeline**, and **Advanced**.
+
+## 9) Review the results
+
+When the agents finish, each agent node shows its outcome. In this example, the Grammar Check agent found 78 issues.
+
+<Frame>
+![A finished run where the grammar-check agent found 78 issues](/images/integrations/how-to-trigger-workflows-from-github/7-run-failed.png)
+</Frame>
+
+The workflow works as a gate. If any agent reports findings, its step and the whole run are marked **Failed**. A run passes only when every agent comes back clean.
+
+- **Timeline** lists what happened: the GitHub trigger, then each agent with its result.
+- **Advanced** shows the run internals for debugging: the definition and version, the correlation ID, the idempotency key (for GitHub runs, `app:github:<trigger id>:<GitHub delivery id>`), step counts, a step inspector with each agent's output (including the exact URL it checked), and the full event timeline.
+
+<Frame>
+![The Timeline tab of a GitHub-triggered run](/images/integrations/how-to-trigger-workflows-from-github/8-timeline.png)
+</Frame>
+
+The findings themselves are posted as comments on your site. Open the site with the Superflow toolbar and open the comments sidebar. Each finding is pinned to the element it refers to, and you can open, accept or reject it there. You can also manage findings from the project's **Comments** board in the dashboard.
+
+<Frame>
+![Agent findings shown as comments in the Superflow toolbar on the checked site](/images/integrations/how-to-trigger-workflows-from-github/9-comments.png)
+</Frame>
+
+## Managing the workflow
+
+From the **Workflows** tab, each row has three actions:
+
+- **▶ Run**: start the workflow manually, without a push.
+- **Edit** (pencil): change the trigger, filters or agents. Save again after editing.
+- **Delete** (trash): remove the workflow. You can also delete it from the **⋮** menu inside the editor.
+
+To change which repositories the GitHub App can see, or to remove it, go to GitHub → **Settings** → **Applications** → **Installed GitHub Apps**, and configure, suspend or uninstall the Superflow app. Disconnecting an installation immediately stops every workflow trigger that uses it.
+
+## Good to know
+
+- **No double runs.** GitHub sometimes delivers the same event more than once. Superflow de-duplicates by GitHub's delivery ID, so one event never starts the same workflow twice.
+- **No secrets to manage.** The GitHub App's webhook and its signing secret are owned and rotated by Superflow. You never copy or rotate a secret yourself.
+- **Webhook trigger for everything else.** If your code isn't on GitHub, or you need a custom setup, use **When to start** → **Webhook** instead. You then paste the workflow's inbound URL and secret into each repository or CI pipeline yourself.
+
+## Troubleshooting
+
+No run appeared in **History** after a push? Check these in order:
+
+- **The workflow isn't saved.** Open it, confirm the trigger shows **On GitHub** with an installation selected, and click **Save**.
+- **No installation is selected.** The trigger panel shows *Select a connected installation to bind this trigger* until you pick one from the **Installation** dropdown.
+- **The repository is filtered out.** The **Repository allowlist** must be empty or contain the repository you pushed to, as `org/repo`.
+- **The event is filtered out.** **Allowed events** must be empty or include `push`. A list with only `deployment_status, check_run` ignores pushes on purpose.
+- **The GitHub App can't see the repository.** If you chose **Only select repositories** during install, make sure the repository is on that list in the app's settings on GitHub.
+
+The run started but the agents reviewed an old version of the site?
+
+- Agents check the project's **live URL**, not the code in the commit. If your host deploys after the push, the check can start before the new build is live. If your host reports deployments to GitHub, you can use `deployment_status` in **Allowed events** instead of `push`, so the run starts when GitHub records the deployment. GitHub sends a `deployment_status` event for every status change (for example *in progress*, then *success*), and the filter matches on the event name only, so a single deploy can start more than one run. If your site is on Vercel, the [Vercel integration](/Integrations/how-to-integrate-with-vercel) runs agents after each successful deployment.
+- The URL has to be publicly reachable. Password protection or deployment protection stops the agents from loading the page.
+
+## Related
+
+- [Agent Workflows](/agents/agent-workflows): run agents as a QA gate on Jira tickets, and drive workflows from your own system.
+- [How to create a new agent](/agents/how-to-create-a-new-agent): build a custom check to run on every push.
+- [How to integrate with Vercel](/Integrations/how-to-integrate-with-vercel)
