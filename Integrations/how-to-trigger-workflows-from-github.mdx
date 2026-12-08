@@ -8,6 +8,18 @@ In this article, you will learn how to connect GitHub to a Superflow **workflow*
 
 You build a workflow whose trigger is **On GitHub**. You link it to your repositories through the Superflow GitHub App and add the agents you want to run. From then on, every push to those repositories starts a run. The agents review the selected project's site, the run shows up in **History**, and findings are pinned to the page as comments.
 
+## How it works
+
+You install the Superflow GitHub App once, and it sends events from all the repositories you give it access to. There are no webhook URLs or secrets to paste into each repository, and no CI YAML to edit.
+
+| Step | What you do | How often |
+| :---- | :---- | :---- |
+| **Connect** | Install the Superflow GitHub App on your GitHub account or organization and pick its repositories | Once per GitHub account or organization |
+| **Bind** | While building a workflow, choose the installation and, optionally, narrow it to specific repositories and events | Once per workflow |
+| **Run** | Nothing. Every matching event starts the workflow automatically | Every event |
+
+A single installation can feed any number of workflows. Each workflow has its own repository and event filters, so one push can start several workflows, for example a grammar check on the marketing site and an accessibility check on the docs.
+
 <Note>
 Agent workflows are currently in **Beta**. Each run executes its agents against your site and consumes credits from your workspace balance.
 </Note>
@@ -78,7 +90,9 @@ A GitHub window opens and asks where to install the Superflow GitHub App:
 
 GitHub shows the permissions the app requests, including read access to checks, code, commit statuses, deployments, metadata and pull requests.
 
-Back in Superflow, open the **Installation** dropdown and choose the GitHub installation you just connected. Every connected installation is listed with the date it was connected. To add another GitHub account or organization, click **Connect another…**.
+You only do this once per GitHub account or organization. If you chose **All repositories**, repositories you create later are covered automatically. If you chose **Only select repositories**, add new repositories to that list in the app's settings on GitHub.
+
+Back in Superflow, open the **Installation** dropdown and choose the GitHub installation you just connected. Every connected installation is listed with the date it was connected, and any later workflow can reuse it without reconnecting. To add another GitHub account or organization, click **Connect another…**.
 
 <Frame>
 ![The trigger panel with a GitHub installation selected](/images/integrations/how-to-trigger-workflows-from-github/4-installation.png)
@@ -89,7 +103,9 @@ Back in Superflow, open the **Installation** dropdown and choose the GitHub inst
 The trigger has two optional filters:
 
 - **Repository allowlist**: comma-separated `org/repo` names, for example `acme/web, acme/api`. Leave it empty to accept every repository the installation can see.
-- **Allowed events**: comma-separated GitHub event names, for example `push`. Leave it empty to accept every event.
+- **Allowed events**: comma-separated GitHub webhook event names, for example `push`, `deployment_status` or `check_run`. Leave it empty to accept every event.
+
+Events that don't match the filters are skipped silently. They don't create a run, so you won't see them in **History**.
 
 <Warning>
 The **Allowed events** field shows `deployment_status, check_run` as a placeholder. If you fill it in, include `push`, or pushes will be ignored. Leave it empty to run on every event.
@@ -118,7 +134,7 @@ Click the **New Workflow** title at the top-left of the editor and give the work
 A *Workflow definition created* confirmation appears, and the workflow is listed on the **Workflows** tab as **Active**, with the selected project as its scope.
 
 <Note>
-The link between the workflow and your GitHub installation is created when you save. A workflow that hasn't been saved won't run on a push.
+The link between the workflow and your GitHub installation is created when you save. A workflow that hasn't been saved won't run on a push. When you save, Superflow also checks that the installation was connected from your own workspace. A workflow can never be bound to another workspace's GitHub installation.
 </Note>
 
 ## 8) Push a change
@@ -148,7 +164,7 @@ When the agents finish, each agent node shows its outcome. In this example, the 
 The workflow works as a gate. If any agent reports findings, its step and the whole run are marked **Failed**. A run passes only when every agent comes back clean.
 
 - **Timeline** lists what happened: the GitHub trigger, then each agent with its result.
-- **Advanced** shows the run internals for debugging: the definition and version, the correlation ID, the idempotency key (GitHub runs start with `app:github:trigger`), step counts, a step inspector with each agent's output (including the exact URL it checked), and the full event timeline.
+- **Advanced** shows the run internals for debugging: the definition and version, the correlation ID, the idempotency key (for GitHub runs, `app:github:<trigger id>:<GitHub delivery id>`), step counts, a step inspector with each agent's output (including the exact URL it checked), and the full event timeline.
 
 <Frame>
 ![The Timeline tab of a GitHub-triggered run](/images/integrations/how-to-trigger-workflows-from-github/8-timeline.png)
@@ -168,7 +184,13 @@ From the **Workflows** tab, each row has three actions:
 - **Edit** (pencil): change the trigger, filters or agents. Save again after editing.
 - **Delete** (trash): remove the workflow. You can also delete it from the **⋮** menu inside the editor.
 
-To change which repositories the GitHub App can see, or to remove it, go to GitHub → **Settings** → **Applications** → **Installed GitHub Apps**, and configure, suspend or uninstall the Superflow app. Uninstalling stops all GitHub-triggered runs that use that installation.
+To change which repositories the GitHub App can see, or to remove it, go to GitHub → **Settings** → **Applications** → **Installed GitHub Apps**, and configure, suspend or uninstall the Superflow app. Disconnecting an installation immediately stops every workflow trigger that uses it.
+
+## Good to know
+
+- **No double runs.** GitHub sometimes delivers the same event more than once. Superflow de-duplicates by GitHub's delivery ID, so one event never starts the same workflow twice.
+- **No secrets to manage.** The GitHub App's webhook and its signing secret are owned and rotated by Superflow. You never copy or rotate a secret yourself.
+- **Webhook trigger for everything else.** If your code isn't on GitHub, or you need a custom setup, use **When to start** → **Webhook** instead. You then paste the workflow's inbound URL and secret into each repository or CI pipeline yourself.
 
 ## Troubleshooting
 
@@ -182,7 +204,7 @@ No run appeared in **History** after a push? Check these in order:
 
 The run started but the agents reviewed an old version of the site?
 
-- Agents check the project's **live URL**, not the code in the commit. If your host deploys after the push, the check can start before the new build is live. If your host reports deployments to GitHub, you can use `deployment_status` in **Allowed events** instead of `push`, so the run starts when GitHub records the deployment. If your site is on Vercel, the [Vercel integration](/Integrations/how-to-integrate-with-vercel) runs agents after each successful deployment.
+- Agents check the project's **live URL**, not the code in the commit. If your host deploys after the push, the check can start before the new build is live. If your host reports deployments to GitHub, you can use `deployment_status` in **Allowed events** instead of `push`, so the run starts when GitHub records the deployment. GitHub sends a `deployment_status` event for every status change (for example *in progress*, then *success*), and the filter matches on the event name only, so a single deploy can start more than one run. If your site is on Vercel, the [Vercel integration](/Integrations/how-to-integrate-with-vercel) runs agents after each successful deployment.
 - The URL has to be publicly reachable. Password protection or deployment protection stops the agents from loading the page.
 
 ## Related
