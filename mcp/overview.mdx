@@ -32,7 +32,7 @@ The Superflow MCP server lets your AI assistant work inside your Superflow works
 
 | | |
 | --- | --- |
-| **Server URL** | `https://mcp.usesuperflow.ai/mcp` |
+| **Server URL** | `https://api.usesuperflow.ai/mcp` |
 | **Package** | [`@usesuperflow/mcp`](https://www.npmjs.com/package/@usesuperflow/mcp) on npm, Node.js 20 or later |
 | **Tools** | 101: 45 that only read, 56 that change data. See the [tool reference](/mcp/tools). |
 | **Prompts and resources** | 11 prompts and 6 resources. See [playbooks and prompts](/mcp/playbooks-and-prompts). |
@@ -45,7 +45,7 @@ There is one Superflow MCP server. You reach it either directly, by signing in f
 
 <CardGroup cols={2}>
   <Card title="Sign in from your AI tool" icon="cloud">
-    Paste `https://mcp.usesuperflow.ai/mcp` into your tool, sign in to Superflow and approve the permissions. Nothing to install and no key to copy.
+    Paste `https://api.usesuperflow.ai/mcp` into your tool, sign in to Superflow and approve the permissions. Nothing to install and no key to copy.
 
     Best for claude.ai, ChatGPT, Claude Code, Cursor, Gemini CLI and other remote MCP clients.
   </Card>
@@ -108,7 +108,7 @@ A connection belongs to one workspace. To use a second workspace, connect again 
 A demo endpoint needs no sign-in. It offers two tools that start a free Superflow review of any public URL and read back the findings:
 
 ```
-https://mcp.usesuperflow.ai/mcp/try
+https://api.usesuperflow.ai/mcp/try
 ```
 
 Add it the same way as the main server. It is a quick way to check that a new client can reach Superflow at all, or to show someone what a review returns before they connect a workspace.
