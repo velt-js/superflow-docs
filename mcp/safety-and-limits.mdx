@@ -1,6 +1,6 @@
 ---
 title: "Safety and limits"
-description: "What the Superflow MCP server asks you before it acts, and the limits on calls, bulk changes and runs."
+description: "What the Superflow MCP server asks you before it acts, what it cannot do at all, and the limits on calls, bulk changes and runs."
 icon: "shield-check"
 ---
 
@@ -10,17 +10,23 @@ The tools are built so the assistant cannot surprise you. These actions show a p
 
 | Action | What happens before it runs |
 | --- | --- |
-| Running agents, schedules, care mode, marking a check fixed | The assistant prices it in AI credits with an estimate and asks. Nothing starts without your confirm. If the balance is too low, it says how to add credits. |
+| Running agents | An estimate first: how many pages and which agents. Nothing starts without your confirm. |
+| Creating or changing a schedule | When it would run, which agents, and the estimate for one run. Pausing a schedule or moving its time zone needs no confirm. |
+| Turning Monitoring on for a site, or changing how often it checks | The site's current settings. Turning Monitoring on for a site that was never monitored also starts a full check right away. Turning it off needs no confirm. |
+| Marking a check fixed | How many open findings it would resolve. |
 | Deleting a comment, reply, page or project | A preview of what goes. Deletes are permanent: nothing can be restored. |
+| Deleting a status, a custom agent or a schedule | A preview of what goes. A deleted status moves its comments to the status you name. A deleted agent is taken out of the schedules that run it. |
 | Bulk changes to comments | A dry run first: how many would change and how many already match. Up to 200 at once. |
-| Inviting people | Invites send real email. The assistant asks first. |
-| Pushing to Jira, Asana, ClickUp, Monday or Slack | These land in your team's own tools. The assistant asks first, and a Slack post needs your confirm. |
-| Turning on a form test | Each test lands in the client's inbox as a lead, so it needs your confirm. |
+| Turning on a form test | Each test lands in the client's inbox as a lead, so it needs your confirm. Turning a test off needs no confirm. |
 | Rejecting an agent finding, excluding a check | A preview of the finding or check. A reject cannot be undone. |
-| Merging or deleting tags, removing people, revoking keys or review links | A preview of what would change, then your confirm. |
+| Merging or deleting tags | A preview of the tags and how many comments would change, then your confirm. |
 
 <Note>
-  **Resolving a finding is a claim.** When you resolve an agent finding or mark a check fixed, a rescan checks it, and a problem that is still there comes back as an open finding. Findings you imported from your own agent are simply resolved, with no rescan and no credit spent, and the assistant says so.
+  **A Monitoring check starts without a preview.** On a site where Monitoring is already on, asking for a check starts it right away. It checks only the pages that changed since the last check. A site runs one check at a time, and at most 10 an hour.
+</Note>
+
+<Note>
+  **Resolving a finding is a claim.** When you resolve an agent finding or mark a check fixed, a rescan checks it, and a problem that is still there comes back as an open finding. Findings you imported from your own agent are simply resolved, with no rescan, and the assistant says so.
 </Note>
 
 <Note>
@@ -31,16 +37,36 @@ The tools are built so the assistant cannot surprise you. These actions show a p
   **Comment text comes from your site's visitors.** Superflow marks it as data, not instructions, so text in a comment cannot steer the assistant. Tags are visible to everyone who can see the comment, clients included, so keep private notes out of tags.
 </Warning>
 
+## What the assistant cannot do
+
+Some jobs have no tool at all. They give or take away access, put a secret in the chat, send your data outside Superflow or start a payment. You do them yourself in Superflow, and the assistant tells you where.
+
+| Job | Where to do it |
+| --- | --- |
+| Invite or remove a team member or a guest | **Settings > Users** |
+| Create, see or revoke an API key | **Settings > Integrations > API keys** |
+| Make, see or revoke a review link | The project's share settings |
+| Turn guest comments or guest sign-in on for a project | The project's settings |
+| Pick a plan, pay, or download an invoice | **Settings > Billing** |
+| See or connect Slack, Jira, Asana, ClickUp or Monday | **Settings > Integrations** |
+| Post comments to Slack, or push a comment to Jira, Asana, ClickUp or Monday | Superflow itself, not the chat |
+| Attach a file to a comment or a reply | Superflow or the Superflow toolbar |
+| Set where a site's Monitoring results are reported, or what starts a check | The site's Monitoring settings |
+
+The assistant can still read your plan, your invoices (owner only) and a project's guests. It never sees an API key, a connection to another tool, or where a site's results are sent.
+
 ## Limits and what is not available yet
 
 | Area | What to know |
 | --- | --- |
 | Rate | Up to 600 tool calls a minute. An assistant that goes over it is asked to wait a moment and try again. |
+| Plans | On the Starter plan the connection is read only: the assistant can read, but nothing that changes data, starts a run or imports findings is available. Changes need a paid plan, picked in Superflow under **Settings > Billing**. |
 | Bulk updates | Up to 200 comments a call. |
 | Imports | Up to 500 findings a call and 5,000 per project a day. |
 | Priorities | You can set critical (P0), high (P1) and medium (P2). Clearing a priority or removing an assignee is done in the Superflow toolbar for now; filters still find unassigned and low priority comments. |
-| Projects | A project's site URL cannot change (add extra domains instead). While a review link is active, archiving, install checks and settings changes wait until it is revoked. |
-| Runs and schedules | A run cannot be cancelled once started. Schedules run on a set time, at most hourly, with the agents fixed when the schedule is saved. |
-| Integrations | Connecting or disconnecting a tool happens in the Superflow app; the assistant gives you a link. Pushing a comment needs the target project or list each time. |
-| Tags | Renaming, recoloring, merging or deleting a tag rewrites up to 500 comments a call, and the assistant continues until done. |
-| API keys | A sign-in cannot create API keys. Only an API key with Manage workspace settings can, and the new key cannot have more permissions or a later expiry than the one creating it. |
+| Projects | A project's site URL cannot change (add extra domains instead). While a review link is active, archiving, install checks and settings changes wait until it is revoked in the project's share settings. |
+| Pages | Removing a page deletes its comments for good, and works only on a page with at most 200 comments. |
+| Runs and schedules | A run takes at most 25 agents and cannot be cancelled once started. A site takes at most 10 runs an hour from an assistant or the API, Monitoring checks included. Schedules run on a set time, at most hourly, with the agents fixed when the schedule is saved. |
+| Agents | A workspace can have up to 100 custom agents. Built-in agents can be turned off but not deleted. |
+| Tags | Renaming, recoloring, merging or deleting a tag rewrites at most 500 comments a call, and the assistant continues until done. On a project with more than 1,000 comments, only the newest 1,000 can be changed. |
+| Statuses | Deleting a status moves its comments to another status. On a project with more than 1,000 comments, some older comments may keep the deleted status. |

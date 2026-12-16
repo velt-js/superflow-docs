@@ -4,7 +4,7 @@ description: "Run @usesuperflow/mcp on your computer with a browser sign-in or a
 icon: "terminal"
 ---
 
-`@usesuperflow/mcp` is a small program your AI tool starts on your computer. It talks to your tool locally and forwards every request to the Superflow MCP server, so you get the same 101 tools as the hosted connector. It needs **Node.js 20 or later**.
+`@usesuperflow/mcp` is a small program your AI tool starts on your computer. It talks to your tool locally and forwards every request to the Superflow MCP server, so you get the same 86 tools as the hosted connector. It needs **Node.js 20 or later**.
 
 Use it when your tool runs local MCP servers (Claude Desktop, Claude Code, Cursor, Gemini CLI), when you want to use an API key, in CI, or when you want [read-only mode](#read-only-mode).
 
@@ -12,11 +12,17 @@ Use it when your tool runs local MCP servers (Claude Desktop, Claude Code, Curso
 
 <Steps>
   <Step title="Run the login command">
-    It opens Superflow's consent screen. Sign in (or sign up), pick the workspace and the permissions, and approve. The terminal finishes on its own.
+    It opens Superflow's consent screen. Sign in with your Superflow account, pick the workspace, tick the permissions you want, and approve. The terminal finishes on its own.
 
     ```bash
     npx -y @usesuperflow/mcp login
     ```
+
+    Only the permissions that read start ticked on the consent screen. Tick the others you want, such as **Edit comments**, before you approve. If the browser does not open, the command prints the link to visit. It waits 5 minutes for you to finish.
+
+    <Note>
+      The sign-in is for people who already have a Superflow account. If you are new, create your account in the Superflow Portal first, then run `login` again.
+    </Note>
   </Step>
   <Step title="Add the server to your AI tool, with no key">
     For Claude Code:
@@ -31,15 +37,19 @@ Use it when your tool runs local MCP servers (Claude Desktop, Claude Code, Curso
 
 <AccordionGroup>
   <Accordion title="Which permissions login asks for">
-    Everything the tools use except four you add by name: **Invite people** (`users:invite`, sends real email), **Remove people** (`users:write`), **Manage workspace settings** (`workspace:write`, also creates and revokes API keys) and **Read team members** (`users:read`, no tool needs it).
+    Ten permissions: Read workspace, Read projects, Create and update projects, Read agents, Run agents, Create and edit agents, Read analytics, Read comments, Edit comments and Import findings. On the consent screen the five that read start ticked. Tick the others you want.
 
-    `--scope` replaces the list. Name every permission you want, separated by spaces or commas:
+    Two more are left out, and you add them by name: **Manage workspace settings** (`workspace:write`, renames the workspace and changes your notification settings) and **Read team members** (`users:read`, no tool needs it).
+
+    Four are never available to a sign-in: **Invite people** (`users:invite`), **Remove people** (`users:write`), **Read integrations** (`integrations:read`) and **Use integrations** (`integrations:write`). `login` stops with an error if `--scope` names one. No tool uses them: those jobs are done in Superflow.
+
+    `--scope` replaces the list, to narrow it or to add one of the two left out. Name every permission you want, separated by spaces or commas:
 
     ```bash
     npx -y @usesuperflow/mcp login --scope "comments:read projects:read"
     ```
 
-    A sign-in's permissions cannot change later, so run `login` again to change them. `npx -y @usesuperflow/mcp login --help` prints both lists.
+    A sign-in's permissions cannot change later, so run `login` again to change them. `npx -y @usesuperflow/mcp login --help` prints all three lists.
   </Accordion>
   <Accordion title="Where the sign-in is kept">
     In the macOS Keychain, the Linux Secret Service, or a file only you can read (`~/.config/superflow-mcp/credentials.json`, or under `%APPDATA%` on Windows). The login command says which. Access renews in the background while the server runs.
@@ -113,10 +123,14 @@ Use it when your tool runs local MCP servers (Claude Desktop, Claude Code, Curso
 | `SUPERFLOW_LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error` or `silent`. Logs go to stderr, never to the chat. |
 | `SUPERFLOW_CREDENTIALS_STORE` | `auto` | `file` keeps the sign-in in a file instead of the Keychain or Secret Service. |
 | `SUPERFLOW_CREDENTIALS_FILE` | `~/.config/superflow-mcp/credentials.json` | Where the file store keeps the sign-in. |
+| `SUPERFLOW_MCP_URL` | `https://api.usesuperflow.ai/mcp` | The Superflow MCP server the package forwards to. You rarely need to set it. A saved sign-in uses the server it signed in with. |
+| `SUPERFLOW_AUTH_URL` | `https://api.usesuperflow.ai` | The sign-in server `login` uses. You rarely need to set it. |
+
+`npx -y @usesuperflow/mcp --help` lists the commands and settings. `--version` prints the version.
 
 ## Read-only mode
 
-Set `SUPERFLOW_READ_ONLY=true` and the 56 tools that change data are hidden. A call to one is refused on your computer before it reaches Superflow. The 45 read tools stay, so the assistant can still read, filter, count, export, look up projects and runs, and estimate what a run would cost. The prompts still work.
+Set `SUPERFLOW_READ_ONLY=true` and the 46 tools that change data are hidden. A call to one is refused on your computer before it reaches Superflow. The 40 read tools stay, so the assistant can still read, filter, count, export, look up projects and runs, and estimate a run before anyone starts it. The prompts still work.
 
 ```bash
 claude mcp add superflow -e SUPERFLOW_API_KEY=sf_pat_... -e SUPERFLOW_READ_ONLY=true -- npx -y @usesuperflow/mcp

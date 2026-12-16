@@ -27,8 +27,11 @@ icon: "wrench"
     `/mcp` path. Some clients silently drop a trailing slash or a missing path
     and then fail with a generic connection error.
 
-    Connections set up earlier on `https://mcp.usesuperflow.ai/mcp` keep
-    working. Use `https://api.usesuperflow.ai/mcp` for new setups.
+    The earlier address, `https://mcp.usesuperflow.ai/mcp`, is retired. If your
+    tool still points at it, remove the server and add it again with
+    `https://api.usesuperflow.ai/mcp`. If you signed in to the local package
+    while it used the earlier address, run `npx -y @usesuperflow/mcp login`
+    again.
   </Accordion>
 </AccordionGroup>
 
@@ -45,18 +48,48 @@ icon: "wrench"
     the window on the permissions step, no grant was created. Remove the server
     from your client and add it again to restart the flow.
   </Accordion>
-  <Accordion title="Wrong workspace">
+  <Accordion title="I cannot create an account from the connect screen">
+    That is by design. The connect flow only signs you in: nobody can create a
+    Superflow account or workspace from it. The sign-in page says "Connecting an
+    app needs an existing Superflow account", and a 6-digit code is sent only to
+    an email that already has one. Signing in with a Google or Microsoft login
+    that has no account answers "No Superflow account exists for that login
+    yet."
+
+    Create your account in the Superflow Portal first, then connect again from
+    your AI tool. If the consent screen says **Create your Superflow account
+    first**, you are signed in but have no workspace yet: select **Open
+    Superflow Portal**, finish setting up, then connect again.
+  </Accordion>
+  <Accordion title="Wrong workspace, or my workspace is not in the list">
     A sign-in or key belongs to one workspace. To switch, revoke the connection
     and reconnect, then pick the right workspace on the consent screen. For a
     key, switch the workspace at the top of the Superflow app before you create
     it.
+
+    The consent screen lists only workspaces where you are an admin. A
+    workspace that is missing is one where you are not.
+  </Accordion>
+  <Accordion title="The screen says Unverified app">
+    "Unverified app. Superflow has not verified this app. Only approve if you
+    trust it." shows for any app Superflow has not verified. If you started the
+    connection yourself, and the app name and the address after "You will be
+    redirected to" match the tool you are connecting, you can continue.
   </Accordion>
   <Accordion title="The consent screen does not list a permission I need">
     The screen offers only what your AI tool asked for, and you cannot add to it
-    there. Create an [API key](/mcp/api-keys-and-permissions) with the permission
-    and connect with it, or sign in with the package and name it:
+    there. Look for the permission in the list first: only the permissions that
+    read start ticked, so one that changes data, such as **Edit comments**, may
+    be listed but unticked.
+
+    If it is not listed, create an [API key](/mcp/api-keys-and-permissions) with
+    the permission and connect with it, or sign in with the package and name it:
     `npx -y @usesuperflow/mcp login --scope "..."`. `login --help` prints every
     permission name.
+
+    Four permissions are never given to a sign-in: Invite people, Remove people,
+    Read integrations and Use integrations. `login --scope` stops with an error
+    if you name one. No tool uses them: those jobs are done in Superflow.
   </Accordion>
 </AccordionGroup>
 
@@ -69,10 +102,31 @@ icon: "wrench"
     `npx -y @usesuperflow/mcp login`, or set `SUPERFLOW_API_KEY`.
   </Accordion>
   <Accordion title="The Superflow API key was rejected">
-    The key was revoked, expired or mistyped. Create a new one under
+    The key was revoked, expired or mistyped. Every key expires, 30, 90 or 365
+    days after it was created. Create a new one under
     **Settings > Integrations > API keys**, or remove `SUPERFLOW_API_KEY` from
     your config and run `login` instead. A key in the config always wins over a
     sign-in.
+  </Accordion>
+  <Accordion title="Your Superflow sign-in expired or was revoked">
+    The saved sign-in no longer works. Run `npx -y @usesuperflow/mcp login`
+    again. If your AI tool still shows the server as failed, restart it.
+  </Accordion>
+  <Accordion title="The login command stops with an error">
+    - *"OAuth sign-in does not allow ..."*: `--scope` named a permission a
+      sign-in can never get (`users:invite`, `users:write`, `integrations:read`
+      or `integrations:write`). Leave it out.
+    - *"The sign-in timed out after 5 minutes"*: run the command again and
+      finish in the browser. If the browser did not open, use the link the
+      command prints.
+    - *"The sign-in was cancelled in the browser"*: you selected **Deny**, or
+      **Cancel** on the "Create your Superflow account first" card. Nothing was
+      connected.
+  </Accordion>
+  <Accordion title="Could not reach the Superflow MCP server">
+    The package forwards to `https://api.usesuperflow.ai/mcp` and could not get
+    an answer. Check your network connection. If you set `SUPERFLOW_MCP_URL`,
+    check it or remove it.
   </Accordion>
   <Accordion title="npx is not found, or the package will not start">
     Install Node.js 20 or later, then restart your AI tool so it sees the new
@@ -94,27 +148,82 @@ icon: "wrench"
     and the Gemini CLI, **Settings → MCP** in Cursor) to confirm Superflow is
     listed and connected.
   </Accordion>
+  <Accordion title="A tool I expected is missing">
+    There are three reasons a tool is not offered.
+
+    **The job is done only in Superflow.** The assistant has no tool for these,
+    and sends you to the right page:
+
+    - Inviting or removing members and guests: **Settings > Users**.
+    - Creating, seeing or revoking an API key: **Settings > Integrations > API keys**.
+    - Making, seeing or revoking a review link: the project's share settings.
+    - Picking a plan or paying: **Settings > Billing**. The assistant can still
+      read the current plan.
+    - Connecting Slack, Jira, Asana, ClickUp or Monday, pushing a comment to
+      one of them, and posting to Slack: **Settings > Integrations**.
+    - Turning on guest mode for a project: the project's settings.
+    - Setting where a site's Monitoring results are sent: the site's Monitoring
+      settings.
+    - Attaching a file to a comment or reply: the Superflow portal or toolbar.
+
+    **Read-only mode is on.** With `SUPERFLOW_READ_ONLY=true` the local package
+    hides the 46 tools that change data. Remove the setting and restart your AI
+    tool. See [read-only mode](/mcp/local-package#read-only-mode).
+
+    **The connection has no write permission.** A key or sign-in that holds only
+    read permissions is not offered the tools that change data. This happens
+    when you approve the consent screen without ticking anything that writes.
+    Connect again and tick the write permissions, or create a key with them.
+
+    A connection that holds some write permissions is offered every tool. A
+    call that needs one it lacks is refused with "forbidden". See the next
+    entry.
+
+    If the message says "MCP and API writes need a paid plan", the workspace is
+    on the Starter plan, where a connection can only read. Upgrade under
+    **Settings > Billing**.
+  </Accordion>
   <Accordion title="A tool says forbidden">
     The key or sign-in lacks the permission that tool needs, and the message
     names it. Ask the assistant *"which account and permissions am I using?"*
-    (it calls `superflow_get_me`), then create a key or connect again with that
-    permission. The [tool reference](/mcp/tools) lists what each tool needs.
+    (it calls `superflow_get_me`). The [tool reference](/mcp/tools) lists what
+    each tool needs.
+
+    Permissions cannot be added to a key or sign-in you already have:
+
+    - **API key.** Create a new key with the permission under
+      **Settings > Integrations > API keys**, put it in your config, then revoke
+      the old one.
+    - **Package sign-in.** Run `npx -y @usesuperflow/mcp login --scope "..."`
+      again and name every permission you need. `login --help` lists them. Tick
+      them on the consent screen too: only the ones that read start ticked.
+    - **Hosted connector.** Disconnect and connect again, then tick the
+      permission on the consent screen. If the screen does not list it, see
+      "The consent screen does not list a permission I need" above.
 
     Tools also can't exceed your own access. If your Superflow account can't do
     something, neither can the assistant.
   </Accordion>
   <Accordion title="A run did not start">
-    Runs need the Run agents permission and enough AI credits. Ask the
-    assistant to estimate the run first; it shows the cost and your balance.
+    Runs need the Run agents permission, and the assistant asks for a yes
+    before it starts one. Ask it to estimate the run first: it shows the pages
+    and agents the run would cover.
+
+    If your plan does not allow the run, the message says so. Change the plan
+    under **Settings > Billing**.
   </Accordion>
   <Accordion title="An agent run never finishes">
-    Runs are asynchronous, and a full-page review takes a couple of minutes.
-    The assistant follows it with `superflow_get_run` until it completes, so
-    give it time before asking again. A run cannot be cancelled once started.
+    Runs are asynchronous, and a full site run can take several minutes. The
+    assistant follows it with `superflow_get_run` until it completes, so give
+    it time before asking again. A run cannot be cancelled once started.
 
     If it fails outright, the usual causes are the same as for any agent run:
-    the page isn't publicly reachable, the project has no agents enabled, or the
-    workspace is out of AI credits.
+    the page isn't publicly reachable, or the project has no agents enabled.
+  </Accordion>
+  <Accordion title="The assistant says the call may have gone through">
+    The connection dropped or timed out while a tool was running. The local
+    package never sends a tool call twice, because a second call could make the
+    change twice. Ask the assistant to read the item back before it tries again.
   </Accordion>
   <Accordion title="The install check says a project isn't installed">
     The snippet has to be live on the URL the project points at. Check that you
