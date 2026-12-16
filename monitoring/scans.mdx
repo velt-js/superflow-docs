@@ -1,0 +1,185 @@
+---
+title: "Scans"
+description: "How and when Monitoring checks a site: by hand, on a schedule, on every deploy, and every 5 minutes for uptime."
+icon: "arrows-rotate"
+---
+
+A scan is one run of a site's checks. Monitoring starts one in three ways: you click **Run check**, the site's schedule comes up, or the site deploys to production. Uptime runs on its own, every 5 minutes.
+
+Runs are kept as versions of the site, so you can go back and compare. To choose which checks a run uses, see [Agents and checks](/monitoring/agents-and-checks).
+
+## Run a check by hand
+
+<Steps>
+  <Step title="Open the site from the Monitoring list">
+    Click the site's row.
+  </Step>
+  <Step title="Click Run check at the top right">
+    <Frame>
+    ![The top of the Northwind Dental page with the Monitoring switch on and the Run check button](/images/monitoring/scans/01-run-check.png)
+    </Frame>
+  </Step>
+  <Step title="Wait for the results">
+    The button reads **Checking** while the run is going. You can leave the page. The results show when the check finishes.
+  </Step>
+</Steps>
+
+You find the same **Run check** button in two more places:
+
+- **The project page.** Open the project and click **Monitoring** in the sidebar. The header has the same controls as the site page.
+- **A single page of the site.** In the results, set **Group by** to **Pages** and use **Run check** on a page's row to check only that page.
+
+<Frame>
+![A project's Monitoring tab with the same Monitoring switch and Run check button in the header](/images/monitoring/scans/09-project-run-check.png)
+</Frame>
+
+A site runs one check at a time. If you click **Run check** while one is going, Superflow tells you a check is already running on this site.
+
+<Note>
+**Run check** needs Monitoring on for the site. While the **Monitoring** switch is off, running a check is locked. The button then only looks at the site for changes and saves a new version if something changed. It does not run the checks. See [what is locked when Monitoring is off](/monitoring/agents-and-checks#what-is-locked-when-monitoring-is-off).
+</Note>
+
+## While a check is running
+
+The site page shows **Checking the site** until the first results are in. The status under it reads **Running**, or **Queued** when the check is waiting to start.
+
+<Frame>
+![Cedar Dental Lab with the Checking button in the header and the message Checking the site, status Running](/images/monitoring/scans/02-checking-the-site.png)
+</Frame>
+
+On the Monitoring list, the **Status** column tells you where each site stands.
+
+<Frame>
+![The Monitoring list with Harbor Coffee running, Summit Legal queued, Northwind Dental on and Lakeside Vet failed](/images/monitoring/scans/03-list-statuses.png)
+</Frame>
+
+| Status | What it means |
+|---|---|
+| **On** | Monitoring is on and no check is running. |
+| **Running** | A check is going right now. |
+| **Queued** | A check is waiting to start. |
+| **Failed** | The last check did not finish. |
+| **Off** | Monitoring is not on for this site. |
+
+A site you just added has no results yet. It shows **First check scheduled** and says when the first check runs. Click **Run check** there if you do not want to wait.
+
+<Frame>
+![Cedar Dental Lab with the message First check scheduled and a Run check button under it](/images/monitoring/scans/04-first-check-scheduled.png)
+</Frame>
+
+## Check on a schedule
+
+<Steps>
+  <Step title="Open the site and click the settings icon at the top right">
+    The **Settings** panel opens with **Schedule** at the top.
+
+    <Frame>
+    ![The Settings panel with Schedule set to Daily and the note Checks every page every day](/images/monitoring/scans/05-schedule.png)
+    </Frame>
+  </Step>
+  <Step title="Click Schedule and pick Daily, Weekly or Off">
+    The line under it tells you what the choice does.
+  </Step>
+</Steps>
+
+| Schedule | What happens |
+|---|---|
+| **Daily** | Checks every page every day. This is what a new site starts with. |
+| **Weekly** | Checks every page once a week. The panel names the weekday when one is set. |
+| **Off** | Checks run only on deploys and **Run check**. |
+
+You can set the same schedule in Project settings, under **Monitoring**, then **Scheduled checks**. The rest of the **Settings** panel is covered in [Settings and alerts](/monitoring/settings-and-alerts).
+
+## Check on every deploy
+
+Connect the site to Vercel or GitHub, and each production deploy starts a check of the pages that changed. If a check is already running when the deploy lands, the deploy's check waits for it to finish. Deploy checks keep running when **Schedule** is **Off**. To set this up, see [How to integrate with Vercel](/Integrations/how-to-integrate-with-vercel), [How to integrate with GitHub](/Integrations/how-to-integrate-with-github) and [Settings and alerts](/monitoring/settings-and-alerts).
+
+## Uptime
+
+Uptime looks at the home page every 5 minutes and flags the site as down when it fails to answer twice in a row. It is separate from the scheduled check, so a site on a weekly schedule is still watched every 5 minutes.
+
+The **Uptime** tile on the site page shows the state:
+
+- **No incidents**: no downtime is on record.
+- **Last incident**, with how long ago: the site was down at some point.
+- **Off**: Uptime is not on for this site.
+
+To turn it on or off, open the site's **Settings** panel, click **Checks** and tick or untick **Uptime** at the end of the list. Uptime keeps running while Monitoring is off.
+
+## Pages tracked
+
+The **Pages tracked** tile shows how many pages of the site the checks cover.
+
+<Frame>
+![The Summit Legal page with Uptime showing No incidents and Pages tracked showing 250 with an Upgrade to Scale link](/images/monitoring/scans/08-uptime-and-pages.png)
+</Frame>
+
+Your plan sets how many pages one site can have. When a site reaches that number, the tile asks if the site has more pages and shows a link:
+
+- **Request limit increase** sends a request to raise the number for you. The tile then shows the date you asked.
+- **Upgrade to Scale** shows when a higher plan covers more pages.
+
+## What a run shows
+
+Under the version name, the site page says when the site was last checked, for example "Checked 2h ago". When a run did not go as usual, the same line says why.
+
+| Label | What it means |
+|---|---|
+| **No changes since the last check** | Nothing on the site changed, so there is nothing new to report. |
+| **Failed: the site could not be captured** | Superflow could not load the site. |
+| **Failed: the capture took too long** | Loading the pages ran out of time. |
+| **Failed: the checks took too long** | The checks ran out of time. |
+| **Login failed** | The site asked for a login and the saved one did not work. |
+| **Some pages were skipped: monthly page checks used up** | The site used its page checks for the month. This applies to a site with Monitoring off. |
+| **Skipped: Monitoring is off for this project** | No check ran because Monitoring is off. |
+
+A run started through the Superflow API, for example by the [MCP server](/mcp/overview), is marked **Started by API**. The page does not say whether a schedule, a deploy or **Run check** started any other run.
+
+## Find a failed check and run it again
+
+<Steps>
+  <Step title="Open the site and click its name in the breadcrumb">
+    You see every version of the site with its status, when it was last updated, what changed and its score. You can also open the version menu and click **View all versions**.
+
+    <Frame>
+    ![The versions of Northwind Dental, with Version 5 failed and the others completed](/images/monitoring/scans/06-versions.png)
+    </Frame>
+  </Step>
+  <Step title="Click the failed version">
+    The line under the version name gives the reason. A failed version has no results and no score.
+
+    <Frame>
+    ![Version 5 of Northwind Dental with the line Failed: the site could not be captured and the message This version has no results](/images/monitoring/scans/07-failed-check.png)
+    </Frame>
+  </Step>
+  <Step title="Fix the cause if there is one, then click Run check">
+    For **Login failed**, check the site's login in Project settings, under **Site access**. See [How to access project settings](/dashboard/how-to-access-project-settings) and [Bypass token](/site-access/bypass-token). The new run becomes the latest version.
+  </Step>
+</Steps>
+
+A version's status is **Running**, **Queued**, **Completed**, **Failed** or **Skipped**. For more on versions, see [History](/monitoring/history) and [Comparisons](/monitoring/comparisons).
+
+## The run report
+
+Each finished run has a report you can open, share with your client or download as a PDF or Markdown file. Use the download icon next to **Run check**. See [Reports](/monitoring/reports).
+
+## What a check costs
+
+A site with Monitoring on has unlimited checks. A site with Monitoring off has a set number of page checks each month, and the site page shows how many are used, for example "80 of 100 page checks used this month." To see what your plan includes, open **Settings**, then **Billing**.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Agents and checks" icon="list-check" href="/monitoring/agents-and-checks">
+    Choose the checks a site runs.
+  </Card>
+  <Card title="Issues" icon="triangle-exclamation" href="/monitoring/issues">
+    Read and act on what a run found.
+  </Card>
+  <Card title="Settings and alerts" icon="gear" href="/monitoring/settings-and-alerts">
+    Deploy checks, Slack and webhook reports.
+  </Card>
+  <Card title="History" icon="clock-rotate-left" href="/monitoring/history">
+    Every version of a site.
+  </Card>
+</CardGroup>

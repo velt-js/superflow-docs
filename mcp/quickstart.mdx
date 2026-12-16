@@ -115,7 +115,7 @@ After you sign in, Superflow shows what the AI tool is asking for. Nothing is co
   <Step title="Choose the permissions">
     Under **Permissions**, tick what the assistant may do. Each one has a short description.
 
-    The permissions that only read start ticked. Permissions that change something or spend AI credits, such as **Run agents** and **Import findings**, start unticked. Some carry a **High impact** label. Tick one only if you want the assistant to do that.
+    The permissions that only read start ticked. Permissions that change something or start a run, such as **Run agents** and **Import findings**, start unticked. Some carry a **High impact** label. Tick one only if you want the assistant to do that.
   </Step>
   <Step title="Select Approve">
     You go back to your AI tool, and it can now use Superflow. Select **Deny** to stop without connecting.
@@ -203,13 +203,13 @@ These need a permission that lets the assistant act. If the assistant says it is
 | "Resolve this comment:" followed by the comment's link | Marks the comment as resolved. | **Edit comments.** Ticked on a new key. The approval screen may not offer it when you sign in. |
 
 <Note>
-  **A Monitoring check you start from chat begins right away and spends AI credits on the pages that changed.** If nothing changed, it spends none. A site runs one check at a time, and at most 10 an hour.
+  **A Monitoring check you start from chat begins right away, with no preview.** It checks the pages that changed since the last check. A site runs one check at a time, and at most 10 an hour.
 </Note>
 
 ### What the assistant will and will not do
 
 - **It asks before anything permanent.** An action that cannot be undone, such as deleting a comment, comes back as a preview first. It happens only after you say yes. Bulk changes start as a dry run.
-- **It asks before it starts spending AI credits.** When you ask it to run agents, it shows you an estimate first. When you ask it to turn on Monitoring for a site, it shows you the site's current settings first. Both wait for your yes. The one exception is the Monitoring check above, on a site where Monitoring is already on.
+- **It asks before it starts a run.** When you ask it to run agents, it shows you an estimate first. When you ask it to turn on Monitoring for a site, it shows you the site's current settings first. Both wait for your yes. The one exception is the Monitoring check above, on a site where Monitoring is already on.
 - **Some things stay in Superflow on purpose.** The assistant cannot do these, and it will point you to the right place:
 
 | To do this | Go to |

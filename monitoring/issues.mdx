@@ -1,0 +1,234 @@
+---
+title: "Issues"
+description: "Read a site's Monitoring results: the score, the failing checks, and what to do with each issue."
+icon: "triangle-exclamation"
+---
+
+In this article, you will learn how to read the results of a check on a site: the facts at the top of the page, the score, and the list of issues. You will also learn how to filter the list, open an issue, copy its fix and mark it fixed.
+
+You see the same results in two places:
+
+- Click **Monitoring** in the sidebar, then click a site.
+- Open a project and click **Monitoring** in its sidebar.
+
+The page opens on the site's latest version. To read an older one, see [Version history](/monitoring/history).
+
+<Frame>
+![A site's Monitoring page with Version 6, four facts about the site, a score of 88, the score history and the issues grouped by check](/images/monitoring/issues/01-site-page.png)
+</Frame>
+
+## The facts at the top
+
+Under the version name, one line tells you when the site was checked, how many clients the report was emailed to, and how much the score moved since the version before. Four boxes follow.
+
+<Frame>
+![The Failing checks, Uptime, Pages tracked and Client emails boxes above the score ring and the score history chart](/images/monitoring/issues/02-stats-and-score.png)
+</Frame>
+
+| Box | What it tells you |
+| --- | --- |
+| **Failing checks** | How many checks are failing, split into **broken**, **need attention** and **suggestions**. When the site has no failing check count yet, this box is named **Issues** and counts the issues by severity instead. |
+| **Uptime** | **No incidents**, or when the last incident was, with how often the site is pinged. **Off** when uptime is not watched. |
+| **Pages tracked** | How many pages of the site are checked. |
+| **Client emails** | How many client addresses get the site's reports, and whether each report is emailed to them. **None** when no address is set. |
+
+Failing checks fall into three groups:
+
+| Group | What is in it |
+| --- | --- |
+| **Broken** | Failing checks with a **Critical** or **High** severity. |
+| **Need attention** | Failing checks with a **Medium** or **Low** severity. |
+| **Suggestions** | Checks that give advice on how to improve the site, whatever their severity. |
+
+To change uptime, the pages or the client emails, see [Settings and alerts](/monitoring/settings-and-alerts).
+
+## The score
+
+The ring shows the site's score for this version, from 0 to 100. A higher score means more checks pass.
+
+- Each page gets a score: the share of its checks that pass. A check with a higher severity counts for more, so one **Critical** failure lowers the score more than one **Low** failure.
+- The site's score is the average of its pages' scores.
+- A check you marked **Not an issue** does not count for or against the score.
+- The score never reads 100 while a check is still failing.
+
+The chart next to the ring shows the score of each version. It is covered in [Version history](/monitoring/history).
+
+## The issue list
+
+The list sits under the score. Results are grouped by check, such as **Link Checker** or **Proofreader**.
+
+<Frame>
+![The issue list with a ring for each check, a list of checks on the left, and the failing checks of Link Checker and Proofreader](/images/monitoring/issues/03-issue-list.png)
+</Frame>
+
+- **The rings.** One ring for each check that found something, with its number of failing checks.
+- **The list on the left.** Every group with its count. Click a name to jump to that group.
+- **The rows.** Each row is one thing that failed, written as a plain sentence, with how many issues it has and on how many pages.
+- **Passing checks.** Each group ends with a line such as **1 passing check**. Click it to see what passed.
+
+To choose which checks run on a site, see [Agents and checks](/monitoring/agents-and-checks).
+
+### Search, filter and group
+
+Use the bar above the list to find what you need.
+
+| Control | What it does |
+| --- | --- |
+| **Search** | Shows only the rows that match what you type. |
+| **All filters** | Narrows the list by **Check**, **Severity** or **Status**. |
+| **Group by** | Groups the results by **Checks** or by **Pages**. |
+| **Collapse all** | Closes every group. It then reads **Expand all**. |
+| Trash icon | Deletes the open check comments. See [Delete check comments](#delete-check-comments). |
+
+<Steps>
+  <Step title="Click All filters and pick what to filter by">
+    Choose **Check**, **Severity** or **Status**. A second menu opens with the values and a **Filter...** box to search them.
+
+    | Filter | Values |
+    | --- | --- |
+    | **Check** | **All checks**, or one of the site's checks. |
+    | **Severity** | **All severities**, **Critical**, **High**, **Medium** or **Low**. |
+    | **Status** | **All statuses**, **Failing**, **Passing** or **Excluded**. |
+
+    <Frame>
+    ![The All filters menu open on Severity, listing All severities, Critical, High, Medium and Low](/images/monitoring/issues/04-all-filters.png)
+    </Frame>
+  </Step>
+  <Step title="Click Clear filters to see the full list again">
+    **Clear filters** shows in the bar while a filter is on.
+  </Step>
+</Steps>
+
+<Tip>
+Filter **Status** by **Excluded** to find the checks you marked **Not an issue**.
+</Tip>
+
+To read the results page by page, click **Group by** and choose **Pages**. Each group is then one page of the site, with the checks that fail on it.
+
+<Frame>
+![The issue list grouped by Pages, with Home open and its four failing checks](/images/monitoring/issues/05-group-by-pages.png)
+</Frame>
+
+## Open an issue
+
+<Steps>
+  <Step title="Click a row to open it">
+    The row lists its issues. The first one is open. Each issue shows:
+
+    - **What it is about.** For a broken link, the address the link points to.
+    - **A screenshot** of the page, with the spot outlined in red. Click **Open on site** to open the page itself.
+    - **How to fix**, in one or two sentences.
+
+    Click another issue in the row to open that one.
+
+    <Frame>
+    ![An open Link Checker row with the broken address, a screenshot with the Book online link outlined, and the How to fix box](/images/monitoring/issues/06-open-check.png)
+    </Frame>
+  </Step>
+  <Step title="Click Copy fix to copy the fix">
+    Superflow copies the fix and confirms with "Copied. Paste it into Claude or Cursor." Paste it into your AI coding tool, or send it to the person who looks after the site.
+
+    Click the arrow next to **Copy fix** and choose **Download .md file** to save the fix as a file instead.
+
+    <Frame>
+    ![The How to fix box with the Copy fix button and its Download .md file option](/images/monitoring/issues/08-copy-fix.png)
+    </Frame>
+  </Step>
+  <Step title="Click Fixed once the issue is fixed on the site">
+    Superflow confirms with "Marked fixed. A check of its pages verifies the fix." The issue is only closed for good once a check finds it gone.
+
+    If the issue is not a real problem, click **Ignore** and pick a reason: **Not applicable**, **Not important**, **Wrong** or **Can't tell**. It stays ignored when a later check finds it again.
+  </Step>
+</Steps>
+
+### Act on a whole check
+
+Click the three dots on a row to act on every issue of that check at once.
+
+<Frame>
+![The menu on a Link Checker row with Mark fixed, Not an issue, Copy fix and Delete](/images/monitoring/issues/07-check-actions.png)
+</Frame>
+
+| Option | What it does |
+| --- | --- |
+| **Mark fixed** | Marks every open issue of the check as fixed. A check then verifies the fix. |
+| **Not an issue** | Takes the check out of the failing list. See [Agents and checks](/monitoring/agents-and-checks). |
+| **Copy fix** | Copies the fix for the check. |
+| **Delete** | Deletes the check's open comments. |
+
+## Delete check comments
+
+Each issue a check finds is saved as a check comment. The red trash icon in the bar above the list deletes the open check comments for every check on the site.
+
+<Frame>
+![The Delete check comments dialog with Cancel and Delete buttons](/images/monitoring/issues/09-delete-check-comments.png)
+</Frame>
+
+<Warning>
+Deleting does not fix anything. Comments that a person replied to, attached, accepted or rejected stay. A later check adds the deleted ones back if the issue is still there.
+</Warning>
+
+## Other issues (no check)
+
+Some issues do not belong to one of the checks in the list. They are grouped at the end, under **Other issues (no check)**. Click one to read what was found and the page it is on, and use **Copy fix** the same way.
+
+<Frame>
+![The Other issues (no check) group with one issue open, its page and a Copy fix button](/images/monitoring/issues/10-other-issues.png)
+</Frame>
+
+## See the live site next to the results
+
+Three buttons in the header change the layout.
+
+<Frame>
+![The header with the three layout buttons, the Monitoring switch, Run check, download, share and settings](/images/monitoring/issues/12-layout-switch.png)
+</Frame>
+
+| Button | What you see |
+| --- | --- |
+| **Site and report** | The live site on the left and the results on the right. |
+| **Report only** | The results on their own. |
+| **Live site only** | The live site on its own. |
+
+<Frame>
+![The Site and report layout with the live site on the left and the Monitoring results on the right](/images/monitoring/issues/11-layout-split.png)
+</Frame>
+
+The other buttons in the header are covered elsewhere:
+
+- **Run check** starts a new check. See [Scans](/monitoring/scans).
+- The download and share buttons turn the results into a report. See [Reports](/monitoring/reports).
+- The gear opens the site's settings. See [Settings and alerts](/monitoring/settings-and-alerts).
+
+## When Monitoring is off for a site
+
+A site with the **Monitoring** switch off still shows its score and its last results, but not all of them.
+
+<Frame>
+![A site with Monitoring off: two checks shown, a Locked group with blurred rows and an Upgrade to unlock button](/images/monitoring/issues/13-monitoring-off.png)
+</Frame>
+
+- Only some of the failing checks are shown in full.
+- The rest are in a **Locked** group. Their rows are blurred, and a card tells you how many more checks are locked.
+- The button on that card reads **Upgrade to unlock**, or **Turn on Monitoring** when your plan already includes the site.
+- **Uptime** reads **Off**.
+- **Mark fixed** still records your fix, but no check runs to verify it until Monitoring is on.
+
+To turn Monitoring on, see [How to add a site to Monitoring](/monitoring/how-to-add-a-site-to-monitoring).
+
+## The same results inside a project
+
+Open a project and click **Monitoring** in its sidebar. You get the same version, score and issue list, next to the project's **Comments**, **Reports**, **Activity logs** and **Settings**.
+
+<Frame>
+![A project's Monitoring tab with Version 6, the four facts and the score](/images/monitoring/issues/14-project-monitoring-tab.png)
+</Frame>
+
+<CardGroup cols={2}>
+  <Card title="Version history" icon="clock-rotate-left" href="/monitoring/history">
+    Open older versions and read the score over time.
+  </Card>
+  <Card title="Comparisons" icon="code-compare" href="/monitoring/comparisons">
+    See what changed on the site between two versions.
+  </Card>
+</CardGroup>

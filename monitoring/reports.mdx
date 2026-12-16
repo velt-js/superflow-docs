@@ -1,0 +1,300 @@
+---
+title: "Reports"
+description: "Find a site's reports, switch between the agency view and the client view, share a report by link, download it, and email it to your clients."
+icon: "file-lines"
+---
+
+A report turns a site's Monitoring results into a page you can hand to a client. It shows the score, what was fixed, and what is still open.
+
+There are two kinds of report:
+
+- **Monthly reports.** One report per site, per month. They are listed on the **Reports** page and on each project's **Reports** tab.
+- **Check reports.** Every finished check has its own report. You open it from the site page in Monitoring. Check reports are not listed on the Reports pages.
+
+Both kinds have an agency view and a client view, a share link, and downloads.
+
+<Note>
+Monthly reports are made for sites with Monitoring. To turn Monitoring on for a site, see [how to add a site to Monitoring](/monitoring/how-to-add-a-site-to-monitoring).
+</Note>
+
+## Find a monthly report
+
+### The Reports page
+
+Click **Reports** in the sidebar. The page lists the monthly reports of every site in your workspace, one month at a time.
+
+<Frame>
+![The Reports page for November 2026 listing four sites with their status, last update and score](/images/monitoring/reports/01-reports-page.png)
+</Frame>
+
+| Column | What it shows |
+| --- | --- |
+| **Name** | The site, with the report's period under it. |
+| **Status** | **Not shared**, or **Shared** once your client has the link. |
+| **Last updated** | When the report last changed. |
+| **Score** | The site's score in the report. |
+
+To narrow the list:
+
+- Type in **Search** to find a site.
+- Use the month menu to pick another month. It holds this month and the 11 months before it.
+- Click **Status: Not shared** to see only the reports your client has not received yet.
+
+Click a row to open its report. The three-dot menu on a row has **Open report**. If a report could not be made, the menu has **Try again**.
+
+<Tip>
+A report is listed under the month it covers. The report made on December 1 covers November, so pick November in the month menu to find it. The page opens on the current month.
+</Tip>
+
+If a month has no reports, the page reads **No reports yet**. A report is made on the 1st of each month for sites with Monitoring.
+
+### A project's Reports tab
+
+Open a project and click **Reports** in its sidebar. The tab lists that project's reports with their **Period**, **Status**, **Last updated** and **Score**.
+
+<Frame>
+![A project's Reports tab listing three monthly reports, with a Generate report button at the top right](/images/monitoring/reports/02-project-reports-tab.png)
+</Frame>
+
+You do not have to wait for the 1st of the month. Click **Generate report** to make a report now for the month so far. A message confirms that the report is being generated, and it appears in the list when it is ready. This usually takes a minute or two.
+
+If this month's report is already shared, **Generate report** leaves it as it is.
+
+## Read a report
+
+Click a report to open it. The header holds everything you can do with it.
+
+<Frame>
+![A monthly report for Northwind Dental in the agency view, with its status, the Agency and Client toggle, the score, the daily trend and a ring per check](/images/monitoring/reports/03-report-agency-view.png)
+</Frame>
+
+| In the header | What it does |
+| --- | --- |
+| Status badge | Reads **Not shared**, or **Shared** once you share the report. |
+| **Agency** and **Client** | Switches between your view and the view your client gets. |
+| **Regenerate** | Builds the report again. Your edits are kept. It is hidden once the report is shared. |
+| **Download** | Opens **Download PDF** and **Download Markdown**. |
+| **Share with client** | Creates the link you send to your client. |
+| **Report settings** | Opens the monthly schedule and the email list. Monthly reports only. |
+
+The report itself has:
+
+- **Four numbers at the top.** **Score change**, **Checks run**, **New to fix** and **Fixed**.
+- **The score** and how it moved day by day over the period.
+- **A ring per check**, such as SEO or Accessibility, with that check's score.
+- **The list of issues**, grouped by check. Each open issue is a row. Under them, lines such as **1 fixed this month** and **28 checks run** open to show what was fixed and which checks ran.
+
+Use **Search** to find an issue, and **Collapse all** or **Expand all** to close or open every group.
+
+## Agency view and client view
+
+The **Agency** view is your working copy. The **Client** view is a preview of exactly what your client gets. Switch between them at any time. It changes nothing in the report.
+
+<Frame>
+![The issue list in the agency view, grouped by check, with page counts, a row marked Hidden and a Group by menu](/images/monitoring/reports/06-agency-list.png)
+</Frame>
+
+<Frame>
+![The same list in the client view, without the hidden row, the page counts or the Group by menu](/images/monitoring/reports/07-client-list.png)
+</Frame>
+
+| | Agency view | Client view |
+| --- | --- | --- |
+| Rows you hid | Shown, marked **Hidden** | Left out |
+| **Group by** (**Checks** or **Pages**) | Yes | No |
+| Number of pages on each row | Yes | No |
+| Comments and **Open in Checks** on a row | Yes | No |
+| Opening a row to see what is wrong and where, with **Copy fix** | Yes | No |
+| Who decides on an issue | Shown, and you can edit it | Shown |
+| List of what changed | Every row | The first 20 rows, then **And N more.** |
+
+## Edit a report before you share it
+
+In the agency view you can shape what your client reads. Each tool sits on the row it changes.
+
+- **Say who decides.** Click the person icon on an open issue, **Add who decides**, and type who needs to act, for example "Your marketing team". The row then reads **Waiting on Your marketing team.** in both views. Click the icon again to edit it.
+- **Hide an issue from the client.** Click the eye icon, **Hide from client**. The row stays in your view with a **Hidden** tag and is left out of the client view. Click **Show to client** to bring it back.
+- **Rewrite a fixed item.** Click **Edit** on a fixed row to change its two lines of text. Each line holds up to 280 characters.
+
+Your edits survive **Regenerate**.
+
+<Warning>
+Sharing a report freezes it. After that its text can no longer change, and **Regenerate** is gone. Finish your edits first.
+</Warning>
+
+## Share a report with your client
+
+<Steps>
+  <Step title="Open the report and click Share with client">
+    Check the **Client** view first, so you know what your client is about to see.
+  </Step>
+  <Step title="Add a password or email addresses if you want them">
+    Both fields are optional.
+
+    - **Password (optional).** Your client enters it before the report opens. It needs at least 8 characters.
+    - **Email it to (optional).** Press Enter after each address. Superflow emails the link to up to 10 addresses. For a monthly report, the field starts with the addresses from the report's email list.
+
+    <Frame>
+    ![The Share with client dialog with a password field and two client email addresses filled in](/images/monitoring/reports/08-share-with-client.png)
+    </Frame>
+  </Step>
+  <Step title="Click Share">
+    The dialog now shows the **Client link**. Click **Copy link** to send it yourself. If you added addresses, a line confirms how many the link was emailed to.
+
+    <Frame>
+    ![The dialog after sharing, showing the client link, a Copy link button and a line saying the link was emailed to 2 addresses](/images/monitoring/reports/09-client-link.png)
+    </Frame>
+
+    The report's status changes to **Shared**. Click **Done**.
+  </Step>
+</Steps>
+
+The link never expires. To stop it from working, open **Share with client** again and click **Revoke link**, then confirm with **Revoke**. Your client can no longer open the report.
+
+<Note>
+You cannot add a password to a report that is already shared. Revoke the link, then share again and set the password.
+</Note>
+
+### What your client sees
+
+The link opens the report on a public page. Your client does not need a Superflow account and does not sign in.
+
+<Frame>
+![The public report page a client sees, with the score, the trend and a Download PDF button](/images/monitoring/reports/10-public-report.png)
+</Frame>
+
+- The page always shows the client view. It has no view toggle, no settings and no editing tools.
+- Your client can click **Download PDF** to keep a copy.
+- If you set a password, the page reads **This link is protected** and asks for it first. After too many wrong tries, your client has to wait a few minutes.
+- If you revoked the link, the page reads **This report is not available** and tells your client to ask for a new one.
+
+## Download a report
+
+Click **Download** in the report's header.
+
+<Frame>
+![The Download menu on a report with Download PDF and Download Markdown](/images/monitoring/reports/04-report-download-menu.png)
+</Frame>
+
+- **Download PDF** prepares a PDF. This can take up to a minute, then the download starts.
+- **Download Markdown** saves the report as a text file, for example `Northwind Dental report, November 2026.md`.
+
+A file you download from the agency view is your agency copy. A Markdown file from the agency view has **(agency copy)** in its name, so you do not send it to a client by mistake. The PDF your client downloads from the public page is the client copy.
+
+## Schedule the monthly report and email it
+
+Each site has its own monthly schedule. Open a monthly report and click **Report settings**. You find the same settings in the project's **Settings**, under **Clients > Client reports**.
+
+<Frame>
+![The Report settings panel with the monthly schedule, the day and time, an email list of two addresses and the Send to the client automatically switch](/images/monitoring/reports/05-report-settings.png)
+</Frame>
+
+| Setting | What it does |
+| --- | --- |
+| **Schedule** | Turns the monthly report on or off. When a report is ready, every admin of your workspace gets an email. |
+| **Day of the month** | **1st**, **Last day**, or **Day** with a number from 1 to 31. Days 29 to 31 run on the last day of shorter months. |
+| **Time** | The time the report is made, in the time zone shown under the field. |
+| **Email list** | The client addresses for this site's monthly reports. Up to 10. |
+| **Send to the client automatically** | Off: you review and share each report yourself. On: each new monthly report is shared and emailed to the email list as soon as it is ready. |
+| **Generate report** | Makes a report now for the month so far. |
+
+Changes save by themselves. The panel shows **Saved** when they are stored.
+
+The email your client gets has the site's name and the month in its subject, and one link to the shared report.
+
+<Note>
+Emailing reports to clients comes with Monitoring. You cannot turn **Send to the client automatically** on for a site with Monitoring off.
+</Note>
+
+<Tip>
+Want a recurring report you write with a prompt instead? See [how to schedule a recurring report](/agents/how-to-schedule-a-recurring-report).
+</Tip>
+
+## Reports from the site page
+
+Every finished check has its own report. You reach it from the site page in **Monitoring**, or from the project's **Monitoring** tab. The download button sits at the top right, next to **Share score** and the settings gear.
+
+### The download menu
+
+Click the download button.
+
+<Frame>
+![The download menu on a Monitoring site page with Open report, Share with client, Send to clients, Download PDF and Download Markdown](/images/monitoring/reports/11-monitoring-download-menu.png)
+</Frame>
+
+| Entry | What it does |
+| --- | --- |
+| **Generate report** | Builds the report for the check on screen. It shows while that check has no report yet. |
+| **Open report** | Opens the check's report, with the same agency view, client view and header as a monthly report. |
+| **Share with client** | Opens the share dialog for this check's report. |
+| **Send to clients** | Opens the site's client emails. The number is how many addresses the site has. |
+| **Download PDF** | Downloads the check's report as a PDF. |
+| **Download Markdown** | Downloads it as a text file, for example `Northwind Dental check, Nov 4, 2026.md`. |
+
+On a site with Monitoring off, the menu holds only **Generate report** or **Open report**. The report is a preview with the score, what changed and each check's count. Monitoring adds the details, sharing and the PDF.
+
+### Email check reports to clients
+
+A site's **Client emails** are the people who get its check reports.
+
+<Steps>
+  <Step title="Click the download button, then Send to clients">
+    <Frame>
+    ![The Send to clients panel with a field to add an email, two client addresses, the Email every report switch and a Send now button](/images/monitoring/reports/12-send-to-clients.png)
+    </Frame>
+  </Step>
+  <Step title="Add your client's email">
+    Type an address under **Client emails** and click **Add**. A site can have up to 20 addresses. To remove one, click the trash icon next to it.
+  </Step>
+  <Step title="Choose when reports go out">
+    - Turn on **Email every report** to email your clients after each finished check.
+    - Click **Send now** to email the report of the check on screen right away. Replies to that email go to you.
+
+    Every email links to the report for that check.
+  </Step>
+</Steps>
+
+Things to know:
+
+- **The email holds a link, not the report.** Your client clicks **Open report** in the email and lands on the public page described above.
+- **Emailing a report shares it.** The link is created without a password, and the report is frozen like any shared report.
+- **The site page shows who is on the list.** The **Client emails** number reads **Each report is emailed** when **Email every report** is on.
+- **You can manage the same list in the project's Settings.** Go to **Monitoring > Scheduled checks**. See [settings and alerts](/monitoring/settings-and-alerts#client-emails).
+- **Turning Monitoring off turns Email every report off.**
+
+<Note>
+The site's **Client emails** are for check reports. The **Email list** in **Report settings** is for monthly reports. They are separate lists.
+</Note>
+
+### Share the score
+
+**Share score** is for showing off a good result, not for client reporting. It makes a picture of the site's score.
+
+<Frame>
+![The Share score menu with Post on X, Post on LinkedIn and Download image](/images/monitoring/reports/13-share-score.png)
+</Frame>
+
+- **Post on X** and **Post on LinkedIn** open a new post. Superflow copies the score image for you to paste in, or downloads it for you to attach.
+- **Download image** saves the score image, named after the site and the date.
+- **Share** appears in browsers that have their own share sheet.
+
+If nothing opens, allow pop-ups for Superflow and try again.
+
+On a project's **Monitoring** tab, the project's own **Share** button sits in this spot instead. It invites people to the project.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Issues" icon="triangle-exclamation" href="/monitoring/issues">
+    Read a check's results on the site page.
+  </Card>
+  <Card title="History" icon="clock-rotate-left" href="/monitoring/history">
+    See every version of a site and how its score moved.
+  </Card>
+  <Card title="Settings and alerts" icon="bell" href="/monitoring/settings-and-alerts">
+    Send each check's result to Slack or a webhook.
+  </Card>
+  <Card title="Scans" icon="magnifying-glass" href="/monitoring/scans">
+    Run a check by hand or on a schedule.
+  </Card>
+</CardGroup>
