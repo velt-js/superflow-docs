@@ -27,8 +27,8 @@ Under the version name, one line tells you when the site was checked, how many c
 
 | Box | What it tells you |
 | --- | --- |
-| **Failing checks** | How many checks are failing, split into **broken**, **need attention** and **suggestions**. When the site has no failing check count yet, this box is named **Issues** and counts the issues by severity instead. |
-| **Uptime** | **No incidents**, or when the last incident was, with how often the site is pinged. **Off** when uptime is not watched. |
+| **Failing checks** | How many checks are failing, split into **broken**, **need attention** and **suggestions**. On a version that has no count of failing checks, this box is named **Issues** and counts the issues by severity instead. |
+| **Uptime** | **No incidents**, or when the last incident was, with how often the site is checked for uptime. **Off** when uptime is not watched. |
 | **Pages tracked** | How many pages of the site are checked. |
 | **Client emails** | How many client addresses get the site's reports, and whether each report is emailed to them. **None** when no address is set. |
 
@@ -55,16 +55,16 @@ The chart next to the ring shows the score of each version. It is covered in [Ve
 
 ## The issue list
 
-The list sits under the score. Results are grouped by check, such as **Link Checker** or **Proofreader**.
+The list sits under the score. Results are grouped by the agent that found them, such as **Link Checker** or **Proofreader**. Each row under an agent is one check that failed.
 
 <Frame>
 ![The issue list with a ring for each check, a list of checks on the left, and the failing checks of Link Checker and Proofreader](/images/monitoring/issues/03-issue-list.png)
 </Frame>
 
-- **The rings.** One ring for each check that found something, with its number of failing checks.
+- **The rings.** One ring for each agent, with its number of failing checks.
 - **The list on the left.** Every group with its count. Click a name to jump to that group.
-- **The rows.** Each row is one thing that failed, written as a plain sentence, with how many issues it has and on how many pages.
-- **Passing checks.** Each group ends with a line such as **1 passing check**. Click it to see what passed.
+- **The rows.** Each row is one failing check, written as a plain sentence, with how many issues it has and on how many pages.
+- **Passing checks.** A group can end with a line such as **1 passing check**. Click it to see what passed.
 
 To choose which checks run on a site, see [Agents and checks](/monitoring/agents-and-checks).
 
@@ -76,7 +76,7 @@ Use the bar above the list to find what you need.
 | --- | --- |
 | **Search** | Shows only the rows that match what you type. |
 | **All filters** | Narrows the list by **Check**, **Severity** or **Status**. |
-| **Group by** | Groups the results by **Checks** or by **Pages**. |
+| **Group by** | Groups the results by **Checks** (the agents) or by **Pages**. |
 | **Collapse all** | Closes every group. It then reads **Expand all**. |
 | Trash icon | Deletes the open check comments. See [Delete check comments](#delete-check-comments). |
 
@@ -86,7 +86,7 @@ Use the bar above the list to find what you need.
 
     | Filter | Values |
     | --- | --- |
-    | **Check** | **All checks**, or one of the site's checks. |
+    | **Check** | **All checks**, or one of the site's agents. |
     | **Severity** | **All severities**, **Critical**, **High**, **Medium** or **Low**. |
     | **Status** | **All statuses**, **Failing**, **Passing** or **Excluded**. |
 
@@ -115,7 +115,7 @@ To read the results page by page, click **Group by** and choose **Pages**. Each 
   <Step title="Click a row to open it">
     The row lists its issues. The first one is open. Each issue shows:
 
-    - **What it is about.** For a broken link, the address the link points to.
+    - **What was found.** For a broken link, the address the link points to.
     - **A screenshot** of the page, with the spot outlined in red. Click **Open on site** to open the page itself.
     - **How to fix**, in one or two sentences.
 
@@ -211,7 +211,7 @@ A site with the **Monitoring** switch off still shows its score and its last res
 - Only some of the failing checks are shown in full.
 - The rest are in a **Locked** group. Their rows are blurred, and a card tells you how many more checks are locked.
 - The button on that card reads **Upgrade to unlock**, or **Turn on Monitoring** when your plan already includes the site.
-- **Uptime** reads **Off**.
+- An **Upgrade to unlock** button shows in the bar above the list.
 - **Mark fixed** still records your fix, but no check runs to verify it until Monitoring is on.
 
 To turn Monitoring on, see [How to add a site to Monitoring](/monitoring/how-to-add-a-site-to-monitoring).
