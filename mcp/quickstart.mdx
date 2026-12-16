@@ -1,0 +1,249 @@
+---
+title: "Get started with Superflow MCP"
+description: "Connect your AI assistant to your Superflow workspace, approve what it can do, and ask your first questions."
+icon: "rocket"
+---
+
+Superflow MCP lets an AI assistant such as Claude, ChatGPT or Cursor work inside your Superflow workspace. Once it is connected, you ask in plain words and the assistant reads your projects, comments, checks and Monitoring results. With the permissions you choose, it can also resolve comments and run checks for you.
+
+This guide takes you from nothing to your first answers. It uses claude.ai as the example. The steps are almost the same in every other AI tool.
+
+<Info>
+  **You need a Superflow account first.** Connecting an AI tool signs you in to an account you already have. You cannot create an account or a workspace while you connect.
+</Info>
+
+## Step 1: Find your server URL
+
+Every AI tool connects to the same address, called the server URL.
+
+<Steps>
+  <Step title="Open Settings > Integrations > MCP">
+    In Superflow, open **Settings**, select **Integrations**, then select **MCP**.
+
+    <Frame>
+      ![The MCP page in Settings, with the server URL at the top and a list of AI tools below it](/images/mcp/quickstart/01-mcp-page.png)
+    </Frame>
+  </Step>
+  <Step title="Copy the server URL">
+    Select the copy icon next to **Server URL**. The URL is:
+
+    ```
+    https://api.usesuperflow.ai/mcp
+    ```
+  </Step>
+  <Step title="Open your AI tool under Clients">
+    **Clients** lists claude.ai, Claude Code, ChatGPT, Cursor, Gemini CLI and Other MCP clients. Select a row to see its steps. Each row has its own copy icon.
+
+    <Frame>
+      ![The claude.ai and Claude Code rows opened to show their setup steps](/images/mcp/quickstart/02-claude-steps.png)
+    </Frame>
+  </Step>
+</Steps>
+
+## Step 2: Add Superflow to your AI tool
+
+Pick the tool you use. Both paths below end at the same Superflow sign-in.
+
+<Tabs>
+  <Tab title="claude.ai">
+    <Steps>
+      <Step title="Open Settings, then Connectors">
+        Do this in claude.ai, not in Superflow.
+      </Step>
+      <Step title="Choose Add custom connector and paste the server URL">
+        ```
+        https://api.usesuperflow.ai/mcp
+        ```
+      </Step>
+      <Step title="Sign in to Superflow and approve access">
+        Claude opens Superflow in your browser. Steps 3 and 4 below show what you see there.
+      </Step>
+    </Steps>
+
+    [Connect to Claude](/mcp/claude) says which Claude plans can add a custom connector.
+  </Tab>
+  <Tab title="Claude Code">
+    <Steps>
+      <Step title="Run this command in your terminal">
+        ```bash
+        claude mcp add --transport http superflow https://api.usesuperflow.ai/mcp
+        ```
+      </Step>
+      <Step title="Sign in when Claude Code prompts you">
+        Superflow opens in your browser. Steps 3 and 4 below show what you see there.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+Using something else? See [ChatGPT](/mcp/chatgpt), [Cursor](/mcp/cursor), [Gemini CLI](/mcp/gemini) or [other MCP clients](/mcp/other-clients).
+
+## Step 3: Sign in to Superflow
+
+Your AI tool sends you to the Superflow sign-in page. If you are already signed in to Superflow in that browser, you skip this page.
+
+<Frame>
+  ![The Sign in to Superflow page, with an email field, Continue with Google and Continue with Microsoft](/images/mcp/quickstart/03-sign-in.png)
+</Frame>
+
+Sign in the way you normally do:
+
+- **Continue with Email.** Enter your email. If it has a Superflow account, Superflow sends it a 6-digit code.
+- **Continue with Google** or **Continue with Microsoft.**
+
+<Warning>
+  The page says "Connecting an app needs an existing Superflow account." If you are new to Superflow, create your account in the Superflow Portal first, then connect again from your AI tool.
+</Warning>
+
+## Step 4: Approve access
+
+After you sign in, Superflow shows what the AI tool is asking for. Nothing is connected until you select **Approve**.
+
+<Frame>
+  ![The approval screen for Claude, with the workspace Acme Studio selected and a list of permissions](/images/mcp/quickstart/04-consent-screen.png)
+</Frame>
+
+<Steps>
+  <Step title="Check who is asking">
+    The top of the screen names the app and shows where you will be sent after you approve, for example "You will be redirected to claude.ai". Make sure both match the tool you are connecting.
+
+    You may see **Unverified app. Superflow has not verified this app. Only approve if you trust it.** If you started the connection yourself and the name and address are right, you can continue.
+  </Step>
+  <Step title="Pick the workspace">
+    Under **Workspace**, choose the workspace the assistant should work in. A connection covers one workspace. To use a second one, connect again and pick it.
+  </Step>
+  <Step title="Choose the permissions">
+    Under **Permissions**, tick what the assistant may do. Each one has a short description.
+
+    The permissions that only read start ticked. Permissions that change something or spend AI credits, such as **Run agents** and **Import findings**, start unticked. Some carry a **High impact** label. Tick one only if you want the assistant to do that.
+  </Step>
+  <Step title="Select Approve">
+    You go back to your AI tool, and it can now use Superflow. Select **Deny** to stop without connecting.
+  </Step>
+</Steps>
+
+<Note>
+  If the screen says **Create your Superflow account first**, you are signed in but have no workspace to connect. Select **Open Superflow Portal**, finish setting up your account, then connect again from your AI tool.
+</Note>
+
+You can take the access away at any time. Do it in your AI tool's connector settings, or in Superflow under **Settings > Integrations > API keys**, in the **Connected AI apps** list.
+
+## Or use an API key instead
+
+An API key is a second way in. Use one when your AI tool cannot open a browser to sign in, or when you want a permission the approval screen did not offer, such as **Edit comments**. A key acts as you, in one workspace only.
+
+<Note>
+  Only workspace admins can create API keys.
+</Note>
+
+<Steps>
+  <Step title="Open Settings > Integrations > API keys">
+    You see your keys under **API keys** and the AI tools you approved under **Connected AI apps**. The **Create API key** button on the MCP page brings you here too.
+
+    <Frame>
+      ![The API keys page, with one key and one connected AI app, and the Create key button](/images/mcp/quickstart/05-api-keys.png)
+    </Frame>
+  </Step>
+  <Step title="Select Create key and name the key">
+    Under **Name**, say where the key will be used, for example "Claude Code on my laptop".
+  </Step>
+  <Step title="Pick the permissions">
+    Under **Permissions**, tick what the key may do. Read workspace, Read projects, Read comments, Edit comments and Import findings start ticked. Select the info icon next to a permission to read what it allows.
+
+    Tick only what you need. To let the assistant run checks, add **Run agents**.
+  </Step>
+  <Step title="Choose when the key expires">
+    Under **Expires**, choose 30 days, 90 days or 365 days. It starts at 90 days.
+
+    <Frame>
+      ![The New API key form, with a name, the permissions list and the expiry set to 90 days](/images/mcp/quickstart/06-new-api-key.png)
+    </Frame>
+  </Step>
+  <Step title="Select Create key, then copy the key">
+    Superflow shows the key once, with the message "Copy this key now. You will not be able to see it again." Select the copy icon and keep the key somewhere safe.
+
+    <Frame>
+      ![A new key shown once, with a copy icon and setup tabs for Claude Code, Claude Desktop and Cursor](/images/mcp/quickstart/07-key-ready.png)
+    </Frame>
+  </Step>
+  <Step title="Set it up in your AI tool">
+    Under **Set it up**, pick **Claude Code**, **Claude Desktop** or **Cursor** and copy the setup. It already contains your key. Select **Done** when you have it.
+  </Step>
+</Steps>
+
+<Warning>
+  Treat a key like a password. Do not paste it into a chat or share it. To stop a key, select the trash icon on its row. Anything using that key stops working immediately.
+</Warning>
+
+For what each permission allows, see [API keys and permissions](/mcp/api-keys-and-permissions). For how a key works with the Superflow package on your computer, see [the local package](/mcp/local-package).
+
+## First things to ask
+
+Start a new chat in your AI tool and ask in your own words. Use a project name or a site address from your workspace in place of the examples.
+
+### Prompts that only read
+
+These work with the permissions that start ticked, whether you signed in or created a key.
+
+| Ask this | What you get | Permission it uses |
+| --- | --- | --- |
+| "List my Superflow projects." | Your projects, by name and site. A good first check that the connection works. | Read projects |
+| "What is broken on northwind-dental.com? Worst first." | The checks that are failing on the site, most serious first. | Read comments |
+| "How many open comments does Northwind Dental have, by priority?" | Comment counts for the project. | Read comments |
+| "Is Monitoring on for northwind-dental.com? How often does it check, and when did it last run?" | The site's Monitoring settings and its last run. | Read projects |
+| "Show me the latest Monitoring check on northwind-dental.com. What failed, and how do I fix it?" | The status and score of the latest check, the pages it checked, and each failing check with what is wrong, where, and a suggested fix. | Read comments |
+
+### Prompts that change something
+
+These need a permission that lets the assistant act. If the assistant says it is not allowed, the permission is missing from your connection.
+
+| Ask this | What happens | Permission it needs |
+| --- | --- | --- |
+| "Run a Monitoring check on northwind-dental.com now." | Starts a check of the pages that changed since the last check. Monitoring must already be on for the site. | **Run agents.** Unticked at first, both when you sign in and on a new key. |
+| "Resolve this comment:" followed by the comment's link | Marks the comment as resolved. | **Edit comments.** Ticked on a new key. The approval screen may not offer it when you sign in. |
+
+<Note>
+  **A Monitoring check you start from chat begins right away and spends AI credits on the pages that changed.** If nothing changed, it spends none. A site runs one check at a time, and at most 10 an hour.
+</Note>
+
+### What the assistant will and will not do
+
+- **It asks before anything permanent.** An action that cannot be undone, such as deleting a comment, comes back as a preview first. It happens only after you say yes. Bulk changes start as a dry run.
+- **It asks before it starts spending AI credits.** When you ask it to run agents, it shows you an estimate first. When you ask it to turn on Monitoring for a site, it shows you the site's current settings first. Both wait for your yes. The one exception is the Monitoring check above, on a site where Monitoring is already on.
+- **Some things stay in Superflow on purpose.** The assistant cannot do these, and it will point you to the right place:
+
+| To do this | Go to |
+| --- | --- |
+| Invite or remove people | **Settings > Users** |
+| Create, see or revoke API keys | **Settings > Integrations > API keys** |
+| Make or revoke review links | The project's share settings |
+| Choose or pay for a plan | **Settings > Billing** |
+| Connect Slack, Jira, Asana, ClickUp or Monday | **Settings > Integrations** |
+| Send a comment to one of those tools | Superflow itself, not the chat |
+
+<Tip>
+  Something not working? "List my Superflow projects" is the quickest way to tell whether the connection is live. If it fails, see [Troubleshooting](/mcp/troubleshooting).
+</Tip>
+
+## What next
+
+<CardGroup cols={2}>
+  <Card title="Superflow MCP overview" icon="plug" href="/mcp/overview">
+    What the server is and how the pieces fit together.
+  </Card>
+  <Card title="Tool reference" icon="wrench" href="/mcp/tools">
+    Everything the assistant can read and change.
+  </Card>
+  <Card title="API keys and permissions" icon="key" href="/mcp/api-keys-and-permissions">
+    What each permission allows.
+  </Card>
+  <Card title="Playbooks and prompts" icon="list-check" href="/mcp/playbooks-and-prompts">
+    Ready-made plans for jobs that take several steps.
+  </Card>
+  <Card title="Safety and limits" icon="shield" href="/mcp/safety-and-limits">
+    Previews, confirmations and rate limits in detail.
+  </Card>
+  <Card title="Monitoring" icon="heart-pulse" href="/monitoring/overview">
+    How Superflow checks your sites on a schedule.
+  </Card>
+</CardGroup>
