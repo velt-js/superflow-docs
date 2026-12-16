@@ -4,12 +4,13 @@ The source for [docs.usesuperflow.com](https://docs.usesuperflow.com), built wit
 
 ## Structure
 
-Navigation lives in `docs.json`. Five tabs, in order:
+Navigation lives in `docs.json`. Six tabs, in order:
 
 | Tab | What's in it | Folders |
 | --- | --- | --- |
 | **Start Here** | Home, quickstart, video library | `index.mdx`, `quickstart.mdx`, `watch.mdx` |
-| **Agents & AI** | Agents overview, building, running, AI Co-Pilot | `agents/` |
+| **Agents & AI** | Agents overview, building, running, AI Co-Pilot, Superflow MCP | `agents/`, `mcp/` |
+| **Monitoring** | Monitoring overview, checks, scans, results, history, comparisons, reports, settings | `monitoring/` |
 | **Install** | One page per platform or framework | `no-code-platforms/`, `web-frameworks/` |
 | **Guides** | Toolbar, comments, dashboard, files, integrations | `how-to-guides/`, `dashboard/`, `files/`, `Integrations/` |
 | **Reference** | Features, billing, security, REST API, updates | `product-features/`, `billing/`, `security/`, `rest-apis/`, `product-updates/` |

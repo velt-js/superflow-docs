@@ -6,6 +6,8 @@ icon: "key"
 
 An API key lets the [local package](/mcp/local-package), CI or another tool connect without a browser sign-in. It acts as you, in one workspace, with the permissions you pick. The same key also works as a bearer token on the hosted server.
 
+Keys are created, listed and revoked only in Superflow, under **Settings > Integrations > API keys**. The assistant has no tools for API keys, so it cannot create one, show one or revoke one. Only workspace admins can create a key.
+
 ## Create an API key
 
 <Steps>
@@ -22,10 +24,10 @@ An API key lets the [local package](/mcp/local-package), CI or another tool conn
     The form opens with five ticked: Read workspace, Read projects, Read comments, Edit comments and Import findings. That is enough to read and work on comments and to import your own findings. Leave the write permissions out for a key that should only read. See [what each permission allows](#what-each-permission-allows).
   </Step>
   <Step title="Pick when it expires">
-    Never, 30 days or 90 days. Then choose **Create key**.
+    30 days, 90 days or 365 days. The form starts on 90 days. Every key expires: there is no "Never". Then choose **Create key**.
   </Step>
   <Step title="Copy the key now">
-    It starts with `sf_pat_` and is shown only once. Superflow keeps only a fingerprint of it. Closing the panel with **Done** hides the key for good.
+    It starts with `sf_pat_` and is shown only once, under "Copy this key now. You will not be able to see it again." Superflow keeps only a fingerprint of it. Closing the panel with **Done** hides the key for good.
   </Step>
   <Step title="Copy the setup snippet">
     Under **Set it up**, pick Claude Code, Claude Desktop or Cursor and copy the snippet. Your key is already in it.
@@ -34,49 +36,63 @@ An API key lets the [local package](/mcp/local-package), CI or another tool conn
 
 ## What each permission allows
 
-These are the 16 checkboxes on the form, and the consent screen uses the same names. A tool whose permission is missing answers with a clear "forbidden" message that names what it needs. The [tool reference](/mcp/tools) shows which permission each tool needs.
+These are the 16 checkboxes on the form, and the consent screen uses the same names. A key can hold any of them. A sign-in can hold 12 of them: see [what a sign-in can get](#what-a-sign-in-can-get).
+
+A tool whose permission is missing answers with a clear "forbidden" message that names what it needs. A connection with no write permission at all does not list the tools that change data. The [tool reference](/mcp/tools) shows which permission each tool needs.
 
 | Permission | Name in `--scope` | What it allows | Kind |
 | --- | --- | --- | --- |
 | Read workspace | `workspace:read` | See workspace details like name, plan, and members. | Read |
 | Read projects | `projects:read` | See your projects and their settings. | Read |
 | Read agents | `agents:read` | See your agents and how they are configured. | Read |
-| Run agents | `agents:run` | Run agents on your sites and read the results. | Write |
+| Run agents | `agents:run` | Run agents on your sites and read the results. Also starts a Monitoring check and manages schedules. | Write |
 | Read analytics | `analytics:read` | See usage and engagement data for your workspace. | Read |
 | Read comments | `comments:read` | See comments and replies left on your projects. | Read |
-| Read integrations | `integrations:read` | See which tools are connected, like Slack and Jira. Never their passwords or tokens. | Read |
+| Read integrations | `integrations:read` | For API keys only, and no tool uses it. Connected tools like Slack and Jira are seen in Superflow under **Settings > Integrations**. | Read |
 | Read team members | `users:read` | See who is in your workspace. No tool needs it today: the team list comes with Read projects. | Read |
 | Edit comments | `comments:write` | Create, update, resolve, reply to and delete comments. | Write |
 | Import findings | `ingest` | Push findings from your own review in as comments. It only adds or merges, never deletes. | Write |
-| Create and update projects | `projects:write` | Create, update, archive and delete projects, manage pages, statuses, tags and review links, and verify installs. | Write |
+| Create and update projects | `projects:write` | Create, update, archive and delete projects, manage pages, statuses and tags, verify installs, and change a site's Monitoring and check settings. | Write |
 | Create and edit agents | `agents:write` | Create agents and change how they are configured. | Write |
-| Use integrations | `integrations:write` | Push comments to Jira, Asana, ClickUp or Monday, post to Slack, and set integration defaults. | Write |
-| Manage workspace settings | `workspace:write` | Rename the workspace and change your own notification settings. Also creates and revokes API keys. | Write |
-| Remove people | `users:write` | Remove workspace members and project guests. | Write |
-| Invite people | `users:invite` | Invite workspace admins and project guests by email. | Write |
+| Use integrations | `integrations:write` | For API keys only, and no tool uses it. Pushing a comment to Jira, Asana, ClickUp or Monday and posting to Slack are done in Superflow. | Write |
+| Manage workspace settings | `workspace:write` | Rename the workspace and change your own notification settings. | Write |
+| Remove people | `users:write` | For API keys only, and no tool uses it. People are removed in Superflow under **Settings > Users**. | Write |
+| Invite people | `users:invite` | For API keys only, and no tool uses it. People are invited in Superflow under **Settings > Users**. | Write |
+
+## What a sign-in can get
+
+When you connect with a browser sign-in (a hosted connector, or `login` in the [local package](/mcp/local-package)), you approve permissions on the consent screen instead of creating a key.
+
+- **You need a Superflow account first.** The connect screens only sign you in. Nobody can create an account or a workspace from them. If you are new, create your account in the Superflow Portal, then connect again.
+- **The Workspace list shows only workspaces where you are an admin.** The connection covers the one you pick.
+- **The screen lists what your AI tool asked for.** You can tick and untick, but not add to the list.
+- **Only the permissions that read start ticked.** Every other one starts unticked, including Run agents, Edit comments and Import findings. Tick the ones you want before you approve. Run agents and Manage workspace settings carry a **High impact** label.
+- **Four permissions are never given to a sign-in:** Invite people, Remove people, Read integrations and Use integrations. A tool that asks for one does not get it, and `login --scope` stops with an error if you name one. Only an API key can hold them, and no tool uses them today.
+- **You may see "Unverified app."** The notice reads "Superflow has not verified this app. Only approve if you trust it." It shows for any app Superflow has not verified. If you started the connection yourself, and the app name and the address after "You will be redirected to" are right, you can continue.
 
 ## Good starting sets
 
 <CardGroup cols={2}>
   <Card title="Read only" icon="eye">
-    Read workspace, Read projects, Read comments, Read agents, Read analytics, Read integrations. Good for reports and questions.
+    Read workspace, Read projects, Read comments, Read agents, Read analytics. Good for reports and questions.
   </Card>
   <Card title="Work on comments" icon="comment">
     Read workspace, Read projects, Read comments, Edit comments. Good for triage, replies and resolving.
   </Card>
   <Card title="Run reviews" icon="robot">
-    Add Read agents and Run agents. Runs spend AI credits, and the assistant always shows the estimate first.
+    Add Read agents and Run agents. The assistant shows an estimate first and asks before it starts a run.
   </Card>
-  <Card title="Hand off work" icon="share-from-square">
-    Add Read integrations and Use integrations to push comments to Jira, Asana, ClickUp or Monday and post to Slack.
+  <Card title="Set up projects" icon="folder-plus">
+    Add Create and update projects to create a project, add pages, manage statuses and tags, and check an install.
   </Card>
 </CardGroup>
 
 ## Manage and revoke access
 
 - **See every connection.** **Settings > Integrations > API keys** lists your API keys and, under **Connected AI apps**, every tool you connected with sign-in, with its permissions and when it was last used.
-- **Revoke.** Choose **Revoke** next to a key or app and confirm. Anything using it stops working at once. You can also disconnect from your AI tool's own connector settings, or run `npx -y @usesuperflow/mcp logout` for a package sign-in.
+- **Revoke.** Select the trash icon on a key's or app's row and confirm with **Revoke**. Anything using it stops working at once. You can also disconnect from your AI tool's own connector settings, or run `npx -y @usesuperflow/mcp logout` for a package sign-in.
 - **Change permissions.** A key's or sign-in's permissions cannot be widened later. Create a new key, or connect again and approve the new list, then revoke the old one.
+- **Do it in Superflow.** The assistant cannot create, list or revoke a key. If you ask, it points you to **Settings > Integrations > API keys**.
 
 <Note>
   Removing Superflow from an AI tool's config stops it calling the server, but does not revoke the access that tool already holds. Revoke it in Superflow too.

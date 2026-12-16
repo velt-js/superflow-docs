@@ -4,7 +4,7 @@ description: "Ready-made multi-step jobs the Superflow MCP server serves, and th
 icon: "book-open"
 ---
 
-Some jobs take several tools in a set order. Superflow serves them as **prompts**, which many AI tools show as slash commands (for example `/triage` in Claude Code). Four of them are also **playbooks**: the assistant can fetch the steps on its own with `superflow_use_playbook` when you describe the job, so you do not have to remember the name. You can always just describe the job in plain words.
+Some jobs take several tools in a set order. Superflow serves 11 of them as **prompts**, which many AI tools show as slash commands (for example `/triage` in Claude Code). Four of them are also **playbooks**: the assistant can fetch the steps on its own with `superflow_use_playbook` when you describe the job, so you do not have to remember the name. You can always just describe the job in plain words.
 
 ## Playbooks
 
@@ -19,7 +19,7 @@ Some jobs take several tools in a set order. Superflow serves them as **prompts*
     Push the findings of your own review (your prompts, your agent) into Superflow as pinned comments, with nothing lost or duplicated.
   </Card>
   <Card title="onboard_agency" icon="building">
-    From a fresh sign-in to a first client site with scheduled checks and its first results. Stops for payment only at the checkout link.
+    From a fresh sign-in to a first client site with scheduled checks and its first results. If the workspace needs a plan, it stops and sends you to **Settings > Billing** in Superflow to pick one. It invites nobody.
   </Card>
 </CardGroup>
 
@@ -32,18 +32,20 @@ Some jobs take several tools in a set order. Superflow serves them as **prompts*
 | `agent_findings_review` | Review an agent run's findings, flag likely false positives, and propose which to resolve as noise. | Optionally a run or a project (the latest finished run otherwise) |
 | `find_duplicates` | Find near-duplicate open comments in a project and propose merges. | A project, and optionally a page |
 | `launch_checklist` | Pre-launch check: install status, guests, open comments by priority, and pages nobody has reviewed yet. | A project |
-| `onboard_client` | Create the project, invite the client's reviewers as guests, hand over the install snippet and check it. Asks before every write. | A name and a site URL, optionally the platform and guests |
-| `prelaunch_run` | Estimate the credits, ask, run the review agents, follow the run, summarize by severity and offer to push the critical ones to Jira. | A project, and optionally an agent pack |
+| `onboard_client` | Create the project, hand over the install snippet, check the install, and say how to invite the client's reviewers as guests in Superflow under **Settings > Users**. Asks before every write. | A name and a site URL, optionally the platform and the guests' emails |
+| `prelaunch_run` | Show the estimate, ask, run the review agents, follow the run, summarize the findings by severity, and list the critical ones you may want to push to Jira from Superflow. | A project, and optionally an agent pack |
+
+No playbook or prompt invites people, posts to Slack or pushes to a tracker. Those jobs are done in Superflow. See [what the assistant cannot do](/mcp/safety-and-limits#what-the-assistant-cannot-do).
 
 ## Resources
 
-Clients that show MCP resources can attach these to a chat:
+Clients that show MCP resources can attach these 6 to a chat:
 
 | Resource | What it holds |
 | --- | --- |
 | `superflow://organization` | Your workspace |
 | `superflow://projects` | Your projects |
-| `superflow://projects/{project}` | One project |
+| `superflow://projects/{project}` | One project and its pages |
 | `superflow://projects/{project}/comments` | A project's comments, optionally filtered by status, page or assignee |
 | `superflow://comments/{comment}` | One comment with its replies |
 | `superflow://runs/{run}` | One agent run |

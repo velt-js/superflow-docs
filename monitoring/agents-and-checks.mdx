@@ -1,0 +1,169 @@
+---
+title: "Agents and checks"
+description: "See which checks Monitoring runs on a site, add or remove one, and mark a check that does not apply."
+icon: "list-check"
+---
+
+Monitoring looks at a site with a set of checks. Each check is one of your workspace's [agents](/agents/overview): Superflow comes with a built-in set, and you can add your own. You choose the checks for each site, so one client's site can run a different set from another's.
+
+<Note>
+The word **check** shows up in two places. In **Settings**, a check is an agent, such as Link Checker or Proofreader. In a site's results, the rows under an agent's name are the single things that agent looked for. To read the results, see [Issues](/monitoring/issues).
+</Note>
+
+## See every check in your workspace
+
+<Steps>
+  <Step title="Open Monitoring and click Configure checks">
+    The link sits at the top right of the Monitoring list, next to **Add site**.
+
+    <Frame>
+    ![The Monitoring list with the Configure checks link next to the Add site button](/images/monitoring/agents-and-checks/01-configure-checks.png)
+    </Frame>
+  </Step>
+  <Step title="Look through All checks">
+    You land in **Settings**, on **Checks**. The page lists every check in the workspace with when it was last used and how many times it has run. Use **Search** to find one by name. The **Default** tab shows only the built-in checks.
+
+    <Frame>
+    ![The All checks page listing seven built-in checks and two custom checks, Brand voice and Pricing accuracy](/images/monitoring/agents-and-checks/02-all-checks.png)
+    </Frame>
+  </Step>
+</Steps>
+
+Superflow comes with these built-in checks:
+
+- Link Checker
+- Proofreader
+- Mobile Inspector
+- Image Inspector
+- Consistency Checker
+- AI Visibility
+- Accessibility Checker
+
+To write your own, click **New check**. A check you wrote has a pencil next to it, so you can edit it later. See [How to create a new agent](/agents/how-to-create-a-new-agent) for the steps, and [How to create and run an agent group](/agents/how-to-create-and-run-an-agent-group) for **New group**.
+
+<Info>
+If **New check** and **Import** are greyed out, your plan does not include custom checks yet. Hover over the button to see what your plan covers.
+</Info>
+
+## See which checks a site runs
+
+<Steps>
+  <Step title="Open the site from the Monitoring list">
+    Click anywhere on the site's row.
+  </Step>
+  <Step title="Click the settings icon at the top right">
+    The **Settings** panel opens. The **Checks** row shows how many are on for this site, for example **8 selected**.
+  </Step>
+  <Step title="Click Checks to open the list">
+    Ticked checks run on this site. The built-in checks come first and are ticked for a new site.
+
+    <Frame>
+    ![The Settings panel on Northwind Dental with the Checks list open and the built-in checks ticked](/images/monitoring/agents-and-checks/03-site-checks.png)
+    </Frame>
+  </Step>
+  <Step title="Scroll down for your own checks and Uptime">
+    The custom checks that Monitoring can run on its own come after the built-in ones. They start unticked. **Uptime** is last. It counts toward the number in the **Checks** row. See [Scans](/monitoring/scans#uptime) for what it does.
+
+    <Frame>
+    ![The end of the Checks list showing Brand voice and Pricing accuracy unticked and Uptime ticked](/images/monitoring/agents-and-checks/04-custom-checks-and-uptime.png)
+    </Frame>
+  </Step>
+</Steps>
+
+You can also see which checks found something on the site page itself. The results are grouped by check, with a count next to each name.
+
+<Frame>
+![The results on a site page grouped by Link Checker, Mobile Inspector, Proofreader and Accessibility Checker](/images/monitoring/agents-and-checks/05-checks-that-ran.png)
+</Frame>
+
+## Add or remove a check
+
+<Steps>
+  <Step title="Open the site's Settings panel and click Checks">
+    Use the settings icon at the top right of the site page.
+  </Step>
+  <Step title="Tick a check to add it, or untick it to remove it">
+    Type in **Search checks** to find one by name. Your change is saved right away.
+  </Step>
+</Steps>
+
+A few rules apply:
+
+- **Changes apply from the next run.** The results already on the page stay as they are.
+- **One check always stays on.** You cannot untick the last one.
+- **A site can run only so many checks at once.** When a site reaches the limit, the unticked checks cannot be ticked. Untick one to make room.
+- **Only workspace admins can change Monitoring.**
+
+<Tip>
+You can make the same change in Project settings. Open the project, click **Settings**, then **Scheduled checks** under **Monitoring**, and open **Checks**. See [How to access project settings](/dashboard/how-to-access-project-settings).
+</Tip>
+
+<Frame>
+![Project settings on the Scheduled checks section with the Checks list open](/images/monitoring/agents-and-checks/07-project-settings-checks.png)
+</Frame>
+
+## Mark a check as not an issue
+
+Sometimes a check flags something that is fine for this site. You can exclude it, so its issues stop coming back.
+
+<Steps>
+  <Step title="Hover over the check's row and click the three dots">
+    <Frame>
+    ![The menu on a Link Checker row with Mark fixed, Not an issue, Copy fix and Delete](/images/monitoring/agents-and-checks/06-not-an-issue.png)
+    </Frame>
+  </Step>
+  <Step title="Click Not an issue and pick a reason">
+    The reasons are **Not applicable**, **Not important**, **Wrong** and **Can't tell**.
+  </Step>
+</Steps>
+
+Superflow confirms with "Marked not an issue. Its open comments are rejected and new issues stay out." A chip above the list counts the excluded checks, for example "1 check excluded". Filter the results by **Excluded** to see them.
+
+To bring it back, open the same menu on the excluded check and click **Include**. The comments the exclude rejected are open again.
+
+The same menu has **Mark fixed**, for a check you have fixed on the site. The next run verifies the fix. For single issues and the rest of the results list, see [Issues](/monitoring/issues).
+
+## Hide low confidence issues
+
+Each issue a check finds has a confidence. You can set a floor for a project, so weaker findings never show up.
+
+<Steps>
+  <Step title="Open Project settings and click Checks under Monitoring">
+    See [How to access project settings](/dashboard/how-to-access-project-settings).
+  </Step>
+  <Step title="Set Confidence floor to a number from 0 to 100">
+    Issues under this confidence never become comments.
+  </Step>
+</Steps>
+
+## What is locked when Monitoring is off
+
+The **Monitoring** switch at the top of a site page turns Monitoring on or off for that site. While it is off, the page keeps the last results but locks part of them.
+
+<Frame>
+![Harbor Coffee with Monitoring off, showing two checks in full and a Locked section with a Turn on Monitoring button](/images/monitoring/agents-and-checks/08-monitoring-off.png)
+</Frame>
+
+- **Some checks are hidden.** The first checks show in full. The rest sit in a **Locked** section that says how many more there are.
+- **Not an issue is locked.** Marking a check not an issue comes with Monitoring.
+- **Running the checks is locked.** Running a check comes with Monitoring. See [Scans](/monitoring/scans#run-a-check-by-hand).
+- **Deploy checks, Slack reports, webhook reports and emailing reports to clients are locked.** Each comes with Monitoring. See [Settings and alerts](/monitoring/settings-and-alerts).
+
+Click **Turn on Monitoring** to unlock everything. If your plan does not cover Monitoring for the site, the button reads **Upgrade to unlock** and shows you how to add it. Everything on the page stays and unlocks again when Monitoring is back on.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Scans" icon="arrows-rotate" href="/monitoring/scans">
+    How and when a site gets checked.
+  </Card>
+  <Card title="Issues" icon="triangle-exclamation" href="/monitoring/issues">
+    Read and act on what the checks found.
+  </Card>
+  <Card title="Agents overview" icon="robot" href="/agents/overview">
+    What an agent is and what it can do.
+  </Card>
+  <Card title="Settings and alerts" icon="gear" href="/monitoring/settings-and-alerts">
+    Deploy checks, Slack and webhook reports.
+  </Card>
+</CardGroup>

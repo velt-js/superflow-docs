@@ -19,6 +19,8 @@ Superflow is a standard remote MCP server, so any client that speaks MCP over St
 
 Because the server publishes discovery documents and supports dynamic client registration, a compliant client needs nothing from us in advance: point it at the URL and it will find the authorization server, register itself, and run the sign-in.
 
+The sign-in is for people who already have a Superflow account. Nobody can create an account or a workspace from it: a new person creates their account in the Superflow Portal first. On the consent screen the person picks a workspace where they are an admin and ticks the permissions to give. Only the permissions that read start ticked. `scopes_supported` in the metadata lists the 12 permissions a sign-in can hold. See [what a sign-in can get](/mcp/api-keys-and-permissions#what-a-sign-in-can-get).
+
 ## Typical config
 
 Most clients take the same shape as Cursor's:
@@ -38,7 +40,8 @@ Some clients name the field `httpUrl`, `serverUrl`, or `endpoint`, and some ask 
 <Note>
   Always use `https://api.usesuperflow.ai/mcp`. Sign-in depends on the discovery
   documents served at that origin, so any other host will fail to authorize.
-  Connections set up earlier on `https://mcp.usesuperflow.ai/mcp` keep working.
+  The earlier address, `https://mcp.usesuperflow.ai/mcp`, is retired. A
+  connection set up on it has to be added again with the URL above.
 </Note>
 
 ## Clients without OAuth support
@@ -51,12 +54,6 @@ Authorization: Bearer sf_pat_...
 
 Treat it like a password: it carries your account's access, so give it only the permissions it needs and store it in a secret manager rather than in a config file you commit. A client that runs local (stdio) servers can use the [local package](/mcp/local-package) instead.
 
-## Testing without an account
+## If it does not connect
 
-The demo endpoint needs no authentication. It offers two tools that start a free Superflow review of any public URL and read back the findings, which makes it a quick way to check that a new client can reach the server at all:
-
-```
-https://api.usesuperflow.ai/mcp/try
-```
-
-If the demo endpoint works but the main one doesn't, the problem is in the sign-in flow rather than in the connection. See [troubleshooting](/mcp/troubleshooting).
+Every MCP request needs a sign-in or an API key. There is no demo endpoint that works without one. To tell a connection problem from a sign-in problem, connect once with an API key as the bearer token: if that works, the problem is in the sign-in flow. See [troubleshooting](/mcp/troubleshooting).

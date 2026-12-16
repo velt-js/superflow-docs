@@ -1,0 +1,274 @@
+---
+title: "Settings and alerts"
+description: "Set a site's Monitoring schedule, run checks on every deploy, and send each check's result to Slack, a webhook or your clients' inboxes."
+icon: "bell"
+---
+
+Every site in Monitoring has its own settings. They decide when the site is checked and who hears about the result.
+
+## Open a site's settings
+
+<Steps>
+  <Step title="Open the site in Monitoring">
+    Click **Monitoring** in the sidebar, then click the site. If the site is also a project, you can open the project and click **Monitoring** instead.
+  </Step>
+  <Step title="Click the settings gear at the top right">
+    The **Settings** panel opens over the page. Click anywhere outside it, or press Escape, to close it.
+
+    <Frame>
+    ![The Settings panel on a Monitoring site page with the Schedule, Checks, Deploy checks, Slack report and Webhook rows](/images/monitoring/settings-and-alerts/01-settings-panel.png)
+    </Frame>
+  </Step>
+</Steps>
+
+| Row | What it sets |
+| --- | --- |
+| **Schedule** | How often the whole site is checked. |
+| **Checks** | Which checks run on this site. |
+| **Deploy checks** | The Vercel project whose deploys start a check. |
+| **Slack report** | The Slack channel that gets a message after each check. |
+| **Webhook** | A URL that gets each check's result as JSON. |
+
+Under the rows, **Rename site** changes the site's name, and **Turn off Monitoring** switches Monitoring off for the site. See [how to add a site to Monitoring](/monitoring/how-to-add-a-site-to-monitoring) for what turning it off does.
+
+**Schedule**, **Checks**, **Deploy checks** and **Slack report** save as soon as you change them. The **Webhook** row has its own **Save** button.
+
+## Schedule
+
+Open the **Schedule** menu and pick how often Superflow checks the site.
+
+| Option | What happens |
+| --- | --- |
+| **Daily** | Checks every page every day. |
+| **Weekly** | Checks every page once a week. The line under the row names the day. |
+| **Off** | Checks run only on deploys and when you click **Run check**. |
+
+For when checks start, how long they take and how to run one by hand, see [scans](/monitoring/scans).
+
+## Checks
+
+The **Checks** row shows how many checks are selected for this site. Open it to tick or untick them. Changes apply from the next run, and one check always stays on. The list also holds **Uptime**, which looks at the home page every 5 minutes and flags the site as down when it fails to answer twice in a row.
+
+To learn what each check looks for, see [agents and checks](/monitoring/agents-and-checks). For uptime, see [scans](/monitoring/scans).
+
+## Deploy checks
+
+Link the site to a Vercel project, and every production deploy of that project starts a check. You do not have to wait for the schedule to learn that a release broke something.
+
+<Note>
+Your workspace needs a connected Vercel account first. If the row shows **Connect app**, click it and follow [how to integrate with Vercel](/Integrations/how-to-integrate-with-vercel). That page also explains which deploys start a check.
+</Note>
+
+<Steps>
+  <Step title="Click Add on the Deploy checks row">
+    If your workspace has more than one Vercel account, pick the account first.
+  </Step>
+  <Step title="Open Choose a project and pick your Vercel project">
+    A **Filter projects** field appears when the list is long. Your pick saves right away.
+
+    <Frame>
+    ![The Deploy checks row open, with the Choose a project menu listing three Vercel projects](/images/monitoring/settings-and-alerts/02-deploy-checks-choose-project.png)
+    </Frame>
+  </Step>
+  <Step title="Check the link">
+    The row now shows the project's name and the line **Runs on Vercel deploys**.
+
+    <Frame>
+    ![The Deploy checks row linked to the northwind-dental project, with the line Runs on Vercel deploys and a Remove button](/images/monitoring/settings-and-alerts/03-deploy-checks-linked.png)
+    </Frame>
+  </Step>
+</Steps>
+
+**If your project is not in the list.** Only projects the Superflow integration can open are listed. Click **Manage access** to open Vercel and give the integration access to the project. A change in Vercel can take a few minutes to show in Superflow. Click **Check again** to reload the list.
+
+**To stop deploy checks.** Open the row and click **Remove**, then confirm. The project's deploys stop starting checks. Your schedule keeps running.
+
+You find the same setting in the project's **Settings**, under **Monitoring > Deploy checks**.
+
+<Info>
+Linking a GitHub repository, and the **Pull request reviews** that come with it, are in beta and available on request. See [how to integrate with GitHub](/Integrations/how-to-integrate-with-github).
+</Info>
+
+## Slack report
+
+Send a short message to a Slack channel each time a check finishes.
+
+<Steps>
+  <Step title="Open the Slack report menu">
+    The menu lists **Off** and one channel for each Slack connection in your workspace.
+
+    <Frame>
+    ![The Slack report menu with Off, two channels and Add channel](/images/monitoring/settings-and-alerts/04-slack-report-menu.png)
+    </Frame>
+
+    If the row shows **Connect Slack** instead of a menu, your workspace has no Slack connection yet. Click it to connect one.
+  </Step>
+  <Step title="Pick a channel">
+    The row now shows the channel, for example **#northwind-site**.
+  </Step>
+</Steps>
+
+**To post to a channel that is not listed.** Each Slack connection posts to one channel. Click **Add channel** to connect another one. Slack opens in a new window, where you pick the channel and approve. If nothing opens, your browser blocked the window. Allow pop-ups for Superflow and try again. If you see **Adding a Slack channel needs a plan that includes Slack.**, your plan does not cover Slack.
+
+**To stop the messages.** Open the menu and pick **Off**.
+
+### What the Slack message says
+
+Superflow posts one message for each finished check that ran its checks. A check that found nothing new to look at posts nothing.
+
+The message has:
+
+- The site's name, the check's number and what started it.
+- How many pages were checked.
+- The **Score**.
+- The **Failing checks**, up to eight, or **All checks pass.**
+- An **Open in Superflow** button. An **Open client report** button is added when that check's report is already shared with your client.
+
+For connecting Slack to your workspace, see [how to integrate with Slack](/Integrations/how-to-integrate-with-slack).
+
+## Webhook
+
+Send each check's result to your own system as JSON. Use it to feed a dashboard, open a ticket or start a script when a check finishes.
+
+<Steps>
+  <Step title="Click Add on the Webhook row">
+  </Step>
+  <Step title="Enter your URL">
+    Type the address that should receive the results. It must be a full `https://` address that Superflow can reach from the internet.
+
+    <Frame>
+    ![The Webhook row open, with a URL typed in, a Save button and the Format menu set to Summary format](/images/monitoring/settings-and-alerts/05-webhook.png)
+    </Frame>
+  </Step>
+  <Step title="Choose a format">
+    - **Summary format** sends the score and the list of failing checks.
+    - **Detailed format** lists each failing check with what is wrong, where, and how to fix it.
+  </Step>
+  <Step title="Click Save">
+    The row now shows your URL. Open the row to change the format or click **Remove**.
+  </Step>
+</Steps>
+
+<Warning>
+Do not put a user name or password in the URL. Superflow does not accept an address with credentials in it. Requests carry no signature, so keep the URL private.
+</Warning>
+
+### What is sent, and when
+
+Superflow sends one `POST` request for each finished check that ran its checks. A check that found nothing new to look at sends nothing.
+
+| | |
+| --- | --- |
+| Method | `POST` |
+| `Content-Type` header | `application/json` |
+| `X-Superflow-Event` header | `site_care.check_finished` |
+| Time limit | Your server has 10 seconds to answer. |
+| Success | Any `2xx` answer. Redirects are not followed. |
+| Retries | None. A failed request is not sent again. |
+
+A request in **Summary format** looks like this:
+
+```json
+{
+  "event": "site_care.check_finished",
+  "version": 1,
+  "sentAt": "2026-11-20T16:02:56.000Z",
+  "site": {
+    "projectId": "your-project-id",
+    "name": "Northwind Dental",
+    "url": "https://northwind-dental.com"
+  },
+  "check": {
+    "runId": "the-check-id",
+    "number": 11,
+    "trigger": "deploy",
+    "status": "done",
+    "startedAt": "2026-11-20T16:00:00.000Z",
+    "finishedAt": "2026-11-20T16:02:50.000Z",
+    "pagesChecked": 1,
+    "pagesTracked": 42
+  },
+  "score": 98,
+  "failingChecks": {
+    "state": "listed",
+    "count": 2,
+    "broken": 1,
+    "needAttention": 0,
+    "suggestions": 1,
+    "items": [
+      { "title": "Broken link", "agent": "Broken links", "issues": 1, "pages": 1 }
+    ]
+  },
+  "links": {
+    "superflow": "https://app.usesuperflow.com/project/your-project-id/reports/the-report-id",
+    "report": null
+  }
+}
+```
+
+| Field | What it holds |
+| --- | --- |
+| `site` | The site's name and address. |
+| `check.number` | The check's number on this site. |
+| `check.trigger` | What started the check, for example `schedule`, `deploy` or `manual`. |
+| `check.pagesChecked`, `check.pagesTracked` | The pages this check looked at, and the pages the site tracks. |
+| `score` | The site's score after the check. |
+| `failingChecks.state` | `listed` when the list is complete. `unsettled` when results were still being written, and `unavailable` when the list could not be read. |
+| `failingChecks.items` | Up to 100 failing checks. Each has its title, the check that found it, and how many issues and pages it covers. |
+| `links.superflow` | The check's report in Superflow. You need to sign in to open it. |
+| `links.report` | The client link, when that check's report is already shared. Otherwise `null`. |
+
+<Note>
+This webhook is for Monitoring results on one site. To get an event when someone adds or changes a comment, see [how to use webhooks](/Integrations/how-to-use-webhooks).
+</Note>
+
+## Client emails
+
+Client emails are not a row in the gear panel. You set them in two other places:
+
+- **On the site page.** Click the download button, then **Send to clients**.
+- **In the project's Settings.** Go to **Monitoring > Scheduled checks**. It holds the site's **Schedule**, **Checks** and **Client emails** on one page. **Email every report** and **Send now** sit under **Advanced**.
+
+<Frame>
+![The Scheduled checks section of a project's Settings with the schedule, the checks, two client emails and the Email every report switch](/images/monitoring/settings-and-alerts/07-project-settings.png)
+</Frame>
+
+Add an address under **Client emails**, then turn on **Email every report** to email your clients after each finished check. Click **Send now** to send one right away. Every email links to the report for that check.
+
+For what your clients receive, and for the monthly report's own email list, see [reports](/monitoring/reports#email-check-reports-to-clients).
+
+## What is locked when Monitoring is off
+
+A site with Monitoring off keeps its settings panel, but the alert rows are locked.
+
+<Frame>
+![The Settings panel on a site with Monitoring off, where Deploy checks, Slack report and Webhook each say they come with Monitoring](/images/monitoring/settings-and-alerts/06-monitoring-off.png)
+</Frame>
+
+| Row | What you see |
+| --- | --- |
+| **Deploy checks** | **Deploy checks come with Monitoring.** You cannot link a project. |
+| **Slack report** | **Slack reports come with Monitoring.** You cannot pick a channel. |
+| **Webhook** | **Webhook reports come with Monitoring.** You cannot save a URL. |
+| Client emails | The download menu has no **Send to clients**. Emailing reports to clients comes with Monitoring. |
+
+Turning Monitoring off for a site also turns off its Slack report and **Email every report**. Set them again after you turn Monitoring back on.
+
+To unlock the rows, turn on the **Monitoring** switch in the site's header. See [how to add a site to Monitoring](/monitoring/how-to-add-a-site-to-monitoring).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Scans" icon="magnifying-glass" href="/monitoring/scans">
+    When checks run and how to start one by hand.
+  </Card>
+  <Card title="Agents and checks" icon="list-check" href="/monitoring/agents-and-checks">
+    Choose which checks run on a site.
+  </Card>
+  <Card title="Reports" icon="file-lines" href="/monitoring/reports">
+    Share a report with your client and email it.
+  </Card>
+  <Card title="Integrate with Vercel" icon="cloud" href="/Integrations/how-to-integrate-with-vercel">
+    Connect Vercel and see which deploys start a check.
+  </Card>
+</CardGroup>

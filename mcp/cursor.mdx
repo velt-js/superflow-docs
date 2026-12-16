@@ -35,6 +35,14 @@ Add Superflow to your MCP config. Use `.cursor/mcp.json` in a project to scope i
 
 Save the file and Cursor picks the server up. The first time it calls a Superflow tool it opens a browser window for you to sign in and approve the scopes.
 
+<Note>
+  The sign-in needs an existing Superflow account. You cannot create one from
+  the sign-in page, so if you are new, create your account in the Superflow
+  Portal first. On the consent screen, pick a workspace where you are an admin.
+  Only the permissions that read start ticked: tick the others you want, such as
+  **Edit comments**, before you approve.
+</Note>
+
 ## Use an API key instead
 
 To skip the sign-in, run the local package with an [API key](/mcp/api-keys-and-permissions). Put this in `~/.cursor/mcp.json` in your home folder, not in a project file, because it holds your key:
