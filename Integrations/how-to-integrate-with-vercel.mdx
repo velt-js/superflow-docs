@@ -1,66 +1,209 @@
 ---
 title: "How to Integrate with Vercel"
-description: "Learn how to install the Superflow AI integration from the Vercel Marketplace and connect your Vercel deployments to Superflow's review agents."
+description: "Link a Superflow project to a Vercel project so Monitoring checks run each time your site deploys to production."
 icon: "cloud"
 ---
 
-In this article, you will learn how to install the **Superflow AI** integration from the Vercel Marketplace and connect your Vercel deployments to Superflow's review agents.
+Link a Superflow project to a Vercel project, and Superflow runs its Monitoring checks each time that project deploys to production. You can link it when you create a project, or later in Project settings.
 
-Superflow AI connects your Vercel deployments to Superflow's review agents. Whenever a new change is pushed, Superflow agents open the rendered site, review it, and leave contextual comments pinned to the elements they refer to.
+## Before you start
+
+You need:
+
+- **A Vercel account that can install an integration on your team.** Superflow asks Vercel for access the first time you connect. You can also install it ahead of time from the [Superflow listing on the Vercel Marketplace](https://vercel.com/marketplace/superflow).
+- **Monitoring on the site.** Deploy checks come with Monitoring. If your plan covers Monitoring for a new site, Superflow turns it on when you link the project. If not, you see an upgrade prompt and deploy checks stay off until you upgrade.
+
+## Connect Vercel when you create a project
+
+<Steps>
+  <Step title="Start a new project and choose Website review">
+    <Frame>
+    ![The New project screen with the Website review and Website monitoring cards](/images/integrations/how-to-integrate-with-vercel/new-project-1-website-review.png)
+    </Frame>
+  </Step>
+  <Step title="Click Import from Vercel">
+    The button sits under the platform list, above the URL field.
+
+    <Frame>
+    ![The Select Platform card with the Import from Vercel button above the URL field](/images/integrations/how-to-integrate-with-vercel/new-project-2-import.png)
+    </Frame>
+
+    If no Vercel account is connected yet, Vercel opens in a new window and the button reads **Connecting**. Pick your team, choose the projects Superflow may open, and approve. The window closes and you return to Superflow.
+  </Step>
+  <Step title="Choose your Vercel project">
+    **Account** shows the Vercel account whose projects are listed. Click **Connect another account** to add a second one.
+
+    A search field appears when the list has more than eight projects. If your project is not listed, type its exact name and pick **Use "your-project"**.
+
+    <Frame>
+    ![The Choose a Vercel project window listing marketing-site, docs-site and storefront under the Acme Agency account](/images/integrations/how-to-integrate-with-vercel/new-project-3-choose.png)
+    </Frame>
+  </Step>
+  <Step title="Enter your site's URL and click Next">
+    Vercel does not give Superflow your site's address, so type it yourself. Your Vercel project now shows above the URL field, with **Change** and a button to clear it. A **Monitoring** step has joined the steps at the top.
+
+    <Frame>
+    ![The Select Platform card with marketing-site picked, the site URL entered, and a Monitoring step in the stepper](/images/integrations/how-to-integrate-with-vercel/new-project-4-url.png)
+    </Frame>
+
+    **Next** creates the project and saves the link to Vercel.
+  </Step>
+  <Step title="Add the Superflow script to your site, then click Next: Monitoring">
+    Copy the script and paste it before the end of the `</body>` tag, or click **Send to developer**.
+
+    <Frame>
+    ![The install script step with the script to copy and a Next: Monitoring button](/images/integrations/how-to-integrate-with-vercel/new-project-5-install-script.png)
+    </Frame>
+
+    Deploy checks do not wait for the script. To set up Monitoring first, click **Monitoring** in the steps at the top.
+  </Step>
+  <Step title="Set up Monitoring">
+    **Setup Monitoring** is on by default. It runs a check every Monday, on top of the checks your deploys start. Use the menu to choose which checks run. Your changes save by themselves, and **Saved** shows next to the title.
+
+    <Frame>
+    ![The Setup Monitoring bar, switched on, set to Every Monday and Run Broken Links & Spell Check, marked Saved](/images/integrations/how-to-integrate-with-vercel/new-project-6-monitoring.png)
+    </Frame>
+
+    If you see **Deploy checks are not on yet. Upgrade this site to run a check on every deploy.**, your plan does not cover Monitoring for this site. Click **Upgrade this site** to see the price and turn it on, or **Open Project settings** to do it later.
+
+    Click **Next: Invite**.
+  </Step>
+  <Step title="Invite your team, then click Go to Project">
+    **Go to Project** opens the project's Monitoring tab, where the results of each check appear.
+
+    <Frame>
+    ![The Invite step showing a preview of acmeagency.com, with Go to Project at the top right](/images/integrations/how-to-integrate-with-vercel/new-project-7-go-to-project.png)
+    </Frame>
+  </Step>
+</Steps>
 
 <Note>
-You'll need a Vercel account with permission to install integrations on the team that owns your projects, and a Superflow workspace. If you don't have one yet, you can create it during the connect step.
+Some accounts see a single **Websites** card in place of these steps. It has the same **Import from Vercel** button above its URL field. Pick your Vercel project, enter the URL and click **Create**. Superflow saves the link while it opens the project. If the link fails, a message points you to Project settings.
 </Note>
 
-## 1) Install Superflow AI from the Vercel Marketplace
+<Frame>
+![The Websites card with the Import from Vercel button above the URL field](/images/integrations/how-to-integrate-with-vercel/new-project-review-card.png)
+</Frame>
 
-Go to the [Superflow AI listing on the Vercel Marketplace](https://vercel.com/marketplace/superflow) and click **Install**.
+## What gets checked
 
-## 2) Select the Vercel team and projects to review
+- **Production deploys start a check.** Each time a production deployment of the linked Vercel project succeeds, Superflow runs the site's Monitoring checks.
+- **Preview deploys do not.** Neither does a push with no production deployment.
+- **Each production deploy gets its own run.** A site that deploys ten times a day gets up to ten deploy runs that day. A run covers the pages that changed, up to 500 pages.
+- **Runs never overlap.** A deploy that lands while a check is running waits, then runs once that check ends.
+- **Your scheduled check still runs.** Deploy checks add to the schedule. They do not replace it.
+- **One link per project.** A Superflow project links to one Vercel project, or to one GitHub repository, not both.
 
-Choose the Vercel team you want to install into, then authorize the projects you want reviewed.
+Results appear in the project's **Monitoring** tab.
 
-You can grant access to all projects, or pick specific projects. Only the projects you authorize will trigger Superflow reviews. You can change this selection later from your Vercel integration settings.
+## Turn on deploy checks for an existing project
 
-## 3) Sign in to your Superflow workspace
+<Steps>
+  <Step title="Open Project settings and go to Monitoring > Deploy checks">
+    See [how to access project settings](/dashboard/how-to-access-project-settings) if you have not opened them before.
 
-After authorizing, you'll be redirected to Superflow. Sign in to your Superflow workspace to finish connecting the integration.
+    <Frame>
+    ![The Deploy checks section of Project settings with a Connect Vercel button](/images/integrations/how-to-integrate-with-vercel/settings-1-deploy-checks.png)
+    </Frame>
 
-If you don't have a workspace yet, create one at this step. Once the connection completes, your authorized Vercel projects will be linked to your Superflow workspace.
+    If the section reads **Deploy checks come with Monitoring.**, click **Upgrade** first.
+  </Step>
+  <Step title="Click Connect Vercel and choose your project">
+    If no Vercel account is connected yet, Vercel opens in a new window first.
 
-## 4) Create your review agents
+    <Frame>
+    ![The Choose a Vercel project window over Project settings](/images/integrations/how-to-integrate-with-vercel/settings-2-choose.png)
+    </Frame>
+  </Step>
+  <Step title="Click Turn on">
+    Until you click **Turn on**, nothing is saved. **Change** picks another project and the X clears your pick.
 
-Create the review agents you want to run against your deployments. You can:
+    <Frame>
+    ![The Deploy checks section with marketing-site picked and a Turn on button](/images/integrations/how-to-integrate-with-vercel/settings-3-turn-on.png)
+    </Frame>
+  </Step>
+  <Step title="Check the link">
+    The section now shows your Vercel project and the line **Checks run when marketing-site deploys to production.**
 
-- **Start from a preset** for visual QA, copy, or accessibility.
-- **Build a custom agent** by writing your own instructions describing exactly what the agent should look for. If your team already has a QA checklist, paste it in and turn it into an agent.
+    <Frame>
+    ![The Deploy checks section linked to marketing-site, with Change and Remove buttons](/images/integrations/how-to-integrate-with-vercel/settings-4-linked.png)
+    </Frame>
+  </Step>
+</Steps>
 
-Enable the agents you want to run. Only enabled agents are triggered on a deployment.
+## Change or remove the link
 
-## 5) Push a change and let the agents review it
+In **Project settings > Monitoring > Deploy checks**:
 
-Each time a new change is pushed and the deployment succeeds, Superflow triggers the agents you enabled against the rendered deployment URL. Agents open the live page, review it, and leave contextual comments pinned to the relevant elements.
+- **Change** links another Vercel project. It saves as soon as you pick.
+- **Remove** asks you to confirm, then stops deploys from starting checks. You can link the project again later. Your scheduled checks keep running.
 
-Findings show up as comment threads in your Superflow workspace, and on the deployed site itself when you open it in Review Mode.
+<Frame>
+![The Remove deploy checks confirmation: Deploys of marketing-site will stop starting checks](/images/integrations/how-to-integrate-with-vercel/settings-5-remove.png)
+</Frame>
 
-## 6) Managing reviews
+The same controls sit on the Monitoring page. Open the site, click the gear at the top right to open **Settings**, then open **Deploy checks**. Picking a project there saves at once. The row reads **Runs on Vercel deploys** while a link is on, and **Remove** asks you to confirm in the row.
 
-Open any thread in Superflow to reply, assign it, or resolve it.
+<Frame>
+![The Monitoring page's Settings menu with the Deploy checks row open, showing marketing-site, Runs on Vercel deploys and Remove](/images/integrations/how-to-integrate-with-vercel/monitoring-settings.png)
+</Frame>
 
-Comments stay linked to the deployment they were created on, so you can compare feedback across pushes. Threads can also be tracked on the [Kanban board](/dashboard/how-to-use-the-kanban-board), or pushed into your task tracker using the [Monday](/Integrations/how-to-integrate-with-monday), [Asana](/Integrations/how-to-integrate-with-asana), or [ClickUp](/Integrations/how-to-integrate-with-clickup) integrations.
+## Reconnect an account
 
-## 7) Troubleshooting
+If someone disconnects the Vercel account a link uses, deploys stop starting checks. The Deploy checks section then shows **The Vercel account for this link was removed. Reconnect it to keep deploy checks running.**
 
-Not seeing any review comments after a deployment? Here are the most common causes:
+Click **Reconnect**. Superflow connects the account again and links the same Vercel project.
 
-- **The deployment didn't succeed.** Agents only run after a successful deployment. Check the deployment status in Vercel first.
-- **The project isn't authorized.** Open the Superflow AI integration in your Vercel dashboard and confirm the project is in the authorized list.
-- **No agents are enabled.** Agents that exist but aren't enabled won't run. Enable at least one agent in your Superflow workspace.
-- **The deployment URL isn't publicly reachable.** If Vercel Deployment Protection (for example, Vercel Authentication or password protection) is enabled for the environment, the rendered page can't be loaded for review. Disable protection for the environments you want reviewed, or configure a protection bypass.
-- **The connection was never completed.** Installing from the Marketplace is only the first half. You also have to sign in to your Superflow workspace to finish connecting.
+<Frame>
+![The Deploy checks section showing the removed-account warning and a Reconnect button](/images/integrations/how-to-integrate-with-vercel/settings-6-reconnect.png)
+</Frame>
 
-## 8) Managing or removing the integration
+## Manage Vercel accounts
 
-To change which projects are reviewed, or to remove the integration entirely, go to your Vercel dashboard, open **Integrations**, and select **Superflow AI**.
+Go to **Settings > Integrations > Vercel** to see every Vercel account your workspace has connected.
 
-Removing the integration stops new deployments from triggering reviews. Comments that were already created remain in your Superflow workspace.
+<Steps>
+  <Step title="Click Connect to add your first account">
+    <Frame>
+    ![The Vercel card in Settings > Integrations, marked Not connected, with a Connect button](/images/integrations/how-to-integrate-with-vercel/integrations-1-connect.png)
+    </Frame>
+  </Step>
+  <Step title="Add, rename or disconnect accounts">
+    Once an account is connected, the card reads **Connected** and lists it.
+
+    - **Add account** connects another Vercel account or team.
+    - The pencil renames the account as Superflow shows it.
+    - The trash icon disconnects it.
+
+    <Frame>
+    ![The Vercel card marked Connected, listing the Acme Agency account with rename and disconnect icons and an Add account button](/images/integrations/how-to-integrate-with-vercel/integrations-2-connected.png)
+    </Frame>
+  </Step>
+  <Step title="Check what stops before you disconnect">
+    The confirmation lists each project whose deploy checks will stop, with the Vercel project it is linked to. Workflows started by that account's events stop too.
+
+    <Frame>
+    ![The Disconnect Acme Agency confirmation listing two projects whose deploy checks will stop](/images/integrations/how-to-integrate-with-vercel/integrations-3-disconnect.png)
+    </Frame>
+
+    Vercel keeps the Superflow app installed until you remove it in Vercel.
+  </Step>
+</Steps>
+
+## Troubleshooting
+
+**My Vercel project is not in the list.** Only projects the Superflow integration can open are listed. Give it access to the project in your [Vercel integration settings](https://vercel.com/dashboard/integrations), then open the list again. A change in Vercel can take a minute to show. You can also type the project's exact name and pick **Use "your-project"**.
+
+**I see "Superflow cannot open this project."** The Superflow app has no access to that project in Vercel. Give it access there, then try again.
+
+**No check ran after a deploy.** Check these in order:
+
+- **Was it a production deploy?** Preview deploys do not start checks.
+- **Did the deployment succeed?** A failed deployment starts nothing.
+- **Is Monitoring on for the site?** Deploy checks come with Monitoring.
+- **Is the Vercel account still connected?** If the Deploy checks section shows the removed-account warning, click **Reconnect**.
+- **Was another check running?** The deploy check starts once that one ends.
+
+**My site sits behind Vercel Deployment Protection.** Superflow cannot load a protected page without a secret from Vercel. Set up a [bypass token](/site-access/bypass-token).
+
+**Your site deploys through GitHub, not Vercel.** You can link the repository instead. GitHub is in beta and available on request. See [how to integrate with GitHub](/Integrations/how-to-integrate-with-github).

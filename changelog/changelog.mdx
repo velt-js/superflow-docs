@@ -26,6 +26,23 @@ description: "New updates and improvements to Superflow"
   See CHANGELOG_AGENT_NOTE.md in the repo root for full instructions.
 */}
 
+<Update label="December 16, 2026" description="Dec 2-16, 2026">
+  ## Checks on every deploy, from Vercel and GitHub
+
+  ### New Features
+
+  - **Deploy checks for Vercel**: Link a Superflow project to a Vercel project, and Superflow runs its Monitoring checks each time that project deploys to production. Pick the Vercel project with **Import from Vercel** when you create a project, or later in Project settings. See [how to integrate with Vercel](/Integrations/how-to-integrate-with-vercel).
+  - **GitHub integration (beta)**: Link a GitHub repository the same way to run Monitoring checks on each production deploy. GitHub is in beta and available on request. See [how to integrate with GitHub](/Integrations/how-to-integrate-with-github).
+  - **Pull request reviews (GitHub beta)**: Superflow checks a pull request's preview deploy and posts a score and its findings on the pull request, with a suggested fix for each. A review never blocks a merge, and one switch turns reviews off.
+
+  ### Improvements
+
+  - Before you disconnect a Vercel or GitHub account in Settings > Integrations, Superflow now lists the projects whose deploy checks will stop.
+  - If the account behind a link is removed, Project settings shows a **Reconnect** button that links the same project again.
+  - The Monitoring page's Settings menu has a **Deploy checks** row, so you can change or remove a link without leaving the page.
+  - The Vercel guide is rewritten for this flow, with a screenshot for each step, and GitHub has a guide of its own.
+</Update>
+
 <Update label="September 20, 2026" description="Sep 6-20, 2026">
   ## Smarter reports, direct integrations, and precise scans
 

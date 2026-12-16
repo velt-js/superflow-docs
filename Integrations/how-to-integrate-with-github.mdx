@@ -1,0 +1,284 @@
+---
+title: "How to Integrate with GitHub"
+description: "Link a Superflow project to a GitHub repository so Monitoring checks run on each production deploy and pull requests get a review."
+icon: "github"
+---
+
+<Note>
+GitHub is in beta and available on request. To turn it on for your workspace, [contact support](/dashboard/navigating-the-support-section). Until then you will not see the GitHub buttons shown on this page.
+</Note>
+
+Link a Superflow project to a GitHub repository, and Superflow does two things:
+
+- It runs the site's Monitoring checks each time the repository deploys to production.
+- It reviews pull requests: it checks the preview deploy and posts what it finds on the pull request.
+
+You can link the repository when you create a project, or later in Project settings.
+
+## Before you start
+
+You need:
+
+- **GitHub turned on for your workspace.** It is in beta, so ask us first.
+- **A GitHub account that can install an app on the repository's owner.** Superflow asks GitHub for access the first time you connect.
+- **A repository that reports its deploys to GitHub.** Superflow listens for GitHub deployments, the ones listed under **Deployments** on the repository's page. Vercel's GitHub integration, GitHub Pages and GitHub Actions jobs that name an `environment` all report them. A push with no deployment starts nothing.
+- **Monitoring on the site.** Deploy checks and pull request reviews come with Monitoring. If your plan covers Monitoring for a new site, Superflow turns it on when you link the repository. If not, you see an upgrade prompt and both stay off until you upgrade.
+
+## Connect GitHub when you create a project
+
+<Steps>
+  <Step title="Start a new project and choose Website review">
+    <Frame>
+    ![The New project screen with the Website review and Website monitoring cards](/images/integrations/how-to-integrate-with-github/new-project-1-website-review.png)
+    </Frame>
+  </Step>
+  <Step title="Click Import from GitHub">
+    The button sits under the platform list, above the URL field.
+
+    <Frame>
+    ![The Select Platform card with the Import from GitHub and Import from Vercel buttons above the URL field](/images/integrations/how-to-integrate-with-github/new-project-2-import.png)
+    </Frame>
+
+    If no GitHub account is connected yet, GitHub opens in a new window and the button reads **Connecting**. Choose the account or organization that owns the repository, choose the repositories Superflow may open, and install the app. The window closes and you return to Superflow.
+  </Step>
+  <Step title="Choose your repository">
+    **Account** shows the GitHub account whose repositories are listed. Click **Connect another account** to add a second one.
+
+    A search field appears when the list has more than eight repositories. If yours is not listed, type it as `owner/name`, like `acme-agency/marketing-site`, and pick **Use "acme-agency/marketing-site"**.
+
+    <Frame>
+    ![The Choose a GitHub repository window listing acme-agency/marketing-site, acme-agency/docs and acme-agency/storefront under the Acme Agency account](/images/integrations/how-to-integrate-with-github/new-project-3-choose.png)
+    </Frame>
+  </Step>
+  <Step title="Enter your site's URL and click Next">
+    GitHub does not give Superflow your site's address, so type it yourself. Your repository now shows above the URL field, with **Change** and a button to clear it. A **Monitoring** step has joined the steps at the top.
+
+    <Frame>
+    ![The Select Platform card with acme-agency/marketing-site picked, the site URL entered, and a Monitoring step in the stepper](/images/integrations/how-to-integrate-with-github/new-project-4-url.png)
+    </Frame>
+
+    **Next** creates the project and saves the link to GitHub.
+  </Step>
+  <Step title="Add the Superflow script to your site, then click Next: Monitoring">
+    Copy the script and paste it before the end of the `</body>` tag, or click **Send to developer**.
+
+    <Frame>
+    ![The install script step with the script to copy and a Next: Monitoring button](/images/integrations/how-to-integrate-with-github/new-project-5-install-script.png)
+    </Frame>
+
+    Deploy checks do not wait for the script. To set up Monitoring first, click **Monitoring** in the steps at the top.
+  </Step>
+  <Step title="Set up Monitoring">
+    **Setup Monitoring** is on by default. It runs a check every Monday, on top of the checks your deploys start. Use the menu to choose which checks run. Your changes save by themselves, and **Saved** shows next to the title.
+
+    <Frame>
+    ![The Setup Monitoring bar, switched on, set to Every Monday and Run Broken Links & Spell Check, marked Saved](/images/integrations/how-to-integrate-with-github/new-project-6-monitoring.png)
+    </Frame>
+
+    If you see **Deploy checks are not on yet. Upgrade this site to run a check on every deploy.**, your plan does not cover Monitoring for this site. Click **Upgrade this site** to see the price and turn it on, or **Open Project settings** to do it later.
+
+    Click **Next: Invite**.
+  </Step>
+  <Step title="Invite your team, then click Go to Project">
+    **Go to Project** opens the project's Monitoring tab, where the results of each deploy check appear.
+
+    <Frame>
+    ![The Invite step showing a preview of acmeagency.com, with Go to Project at the top right](/images/integrations/how-to-integrate-with-github/new-project-7-go-to-project.png)
+    </Frame>
+  </Step>
+</Steps>
+
+<Note>
+Some accounts see a single **Websites** card in place of these steps. It has the same **Import from GitHub** button above its URL field. Pick your repository, enter the URL and click **Create**. Superflow saves the link while it opens the project. If the link fails, a message points you to Project settings.
+</Note>
+
+<Frame>
+![The Websites card with the Import from GitHub and Import from Vercel buttons above the URL field](/images/integrations/how-to-integrate-with-github/new-project-review-card.png)
+</Frame>
+
+## What gets checked
+
+A linked repository starts two kinds of check. Production deploys start a Monitoring check, covered here. Preview deploys and new pull requests start a [pull request review](#pull-request-reviews).
+
+- **Production deploys start a Monitoring check.** Each time a deployment to an environment named `production`, `Production` or `github-pages` succeeds, Superflow runs the site's Monitoring checks.
+- **Other environments do not.** A deploy to `staging`, or to a preview environment, starts no Monitoring check. Neither does a push with no deployment.
+- **Each production deploy gets its own run.** A site that deploys ten times a day gets up to ten deploy runs that day. A run covers the pages that changed, up to 500 pages.
+- **Runs never overlap.** A deploy that lands while a check is running waits, then runs once that check ends.
+- **Your scheduled check still runs.** Deploy checks add to the schedule. They do not replace it.
+- **One link per project.** A Superflow project links to one repository, or to one Vercel project, not both.
+
+Results appear in the project's **Monitoring** tab.
+
+## Pull request reviews
+
+A GitHub link comes with **Pull request reviews**, on by default. With it on, Superflow checks the site a pull request would ship and reports on the pull request itself:
+
+- **A check named Superflow Site Care.** It reads **Checking preview deployment…** while the check runs, then **Passed (97/100)** or the number of findings and the score.
+- **A review comment** with the score, the pages checked and the findings, each with the page it is on and a suggested fix.
+
+Neither one blocks a merge. The review is a comment, never a request for changes, and the check ends as passed or neutral, never failed.
+
+A review reads like this:
+
+| Metric | Result |
+| --- | --- |
+| **Score** | **92/100** |
+| **Findings** | **2** (1 high, 1 low) |
+| **Pages checked** | 12 |
+| **Environment** | Preview (`a1b2c3d`) |
+| **Preview** | https://marketing-site-git-new-pricing.example.com |
+
+- **[High] Broken link** on `/pricing`. The "Compare plans" link answers 404. *Suggested fix:* Point the link at `/plans`.
+- **[Low] Spelling** on `/about`. "Managment" is misspelled. *Suggested fix:* Change it to "Management".
+
+It ends with a link to the project's Monitoring page in Superflow.
+
+### What Superflow reviews
+
+- **The preview deploy.** Each time a preview deployment succeeds for a commit in an open pull request, Superflow checks that preview. Every new push that deploys a preview gets a new review.
+- **The live site, when there is no preview.** If a new pull request has no preview deployment about two minutes after it opens, Superflow checks your live site once. The review opens with this note: "This pull request has no preview deployment, so Superflow checked the live site. These results do not include this pull request's changes."
+
+### Which pull requests get no review
+
+Not every pull request gets one. Superflow skips a pull request when:
+
+- **It comes from a fork.**
+- **Pull request reviews is off**, or Monitoring is not on for the site.
+- **Its preview finished deploying before the pull request was opened.** The next push that deploys a preview gets a review.
+- **It was closed or merged before the check started.**
+- **It has no preview and has had its live-site review.** A live-site review runs once per pull request, when it opens. Later pushes do not start another, because the live site has not changed.
+- **It has no preview and the project is past its live-site limit.** Superflow runs at most five live-site reviews an hour per project. A pull request past the limit gets no review and no check.
+
+A production deploy is not a pull request review. It starts the Monitoring check described above.
+
+### Limits
+
+- A review checks up to 15 pages.
+- The comment lists up to 15 findings, worst first, and counts the rest.
+- A review that runs past 20 minutes posts what it has, and marks the page count **partial**.
+- A live-site review obeys your site's `robots.txt`. A preview review does not, since preview hosts turn all crawlers away.
+- Draft pull requests are reviewed like any other.
+- Reviews add no comments and no versions to your Superflow project.
+
+### Turn reviews off
+
+Switch off **Pull request reviews** in **Project settings > Monitoring > Deploy checks**, or in the Monitoring page's **Settings** menu. Production deploy checks keep running.
+
+## Turn on deploy checks for an existing project
+
+<Steps>
+  <Step title="Open Project settings and go to Monitoring > Deploy checks">
+    See [how to access project settings](/dashboard/how-to-access-project-settings) if you have not opened them before.
+
+    <Frame>
+    ![The Deploy checks section of Project settings with Connect GitHub and Connect Vercel buttons](/images/integrations/how-to-integrate-with-github/settings-1-deploy-checks.png)
+    </Frame>
+
+    If the section reads **Deploy checks come with Monitoring.**, click **Upgrade** first.
+  </Step>
+  <Step title="Click Connect GitHub and choose your repository">
+    If no GitHub account is connected yet, GitHub opens in a new window first.
+
+    <Frame>
+    ![The Choose a GitHub repository window over Project settings](/images/integrations/how-to-integrate-with-github/settings-2-choose.png)
+    </Frame>
+  </Step>
+  <Step title="Click Turn on">
+    Until you click **Turn on**, nothing is saved. **Change** picks another repository and the X clears your pick.
+
+    <Frame>
+    ![The Deploy checks section with acme-agency/marketing-site picked and a Turn on button](/images/integrations/how-to-integrate-with-github/settings-3-turn-on.png)
+    </Frame>
+  </Step>
+  <Step title="Check the link">
+    The section now shows your repository, the line **Checks run when acme-agency/marketing-site deploys to production.** and the **Pull request reviews** switch, already on.
+
+    <Frame>
+    ![The Deploy checks section linked to acme-agency/marketing-site, with Change and Remove buttons and the Pull request reviews switch turned on](/images/integrations/how-to-integrate-with-github/settings-4-linked.png)
+    </Frame>
+  </Step>
+</Steps>
+
+## Change or remove the link
+
+In **Project settings > Monitoring > Deploy checks**:
+
+- **Change** links another repository. It saves as soon as you pick.
+- **Remove** asks you to confirm, then stops deploys from starting checks and stops pull request reviews. You can link the repository again later. Your scheduled checks keep running.
+
+<Frame>
+![The Remove deploy checks confirmation: Deploys of acme-agency/marketing-site will stop starting checks](/images/integrations/how-to-integrate-with-github/settings-5-remove.png)
+</Frame>
+
+The same controls sit on the Monitoring page. Open the site, click the gear at the top right to open **Settings**, then open **Deploy checks**. Use **GitHub** or **Vercel** at the top of the row to choose where the site deploys from. Picking a repository saves at once. The row reads **Runs on GitHub deploys** while a link is on, and holds the **Pull request reviews** switch. **Remove** asks you to confirm in the row.
+
+<Frame>
+![The Monitoring page's Settings menu with the Deploy checks row open, showing acme-agency/marketing-site, Runs on GitHub deploys, Remove and the Pull request reviews switch](/images/integrations/how-to-integrate-with-github/monitoring-settings.png)
+</Frame>
+
+## Reconnect an account
+
+If someone disconnects the GitHub account a link uses, deploy checks and pull request reviews stop. The Deploy checks section then shows **The GitHub account for this link was removed. Reconnect it to keep deploy checks running.**
+
+Click **Reconnect**. Superflow connects the account again and links the same repository.
+
+<Frame>
+![The Deploy checks section showing the removed-account warning and a Reconnect button](/images/integrations/how-to-integrate-with-github/settings-6-reconnect.png)
+</Frame>
+
+## Manage GitHub accounts
+
+Go to **Settings > Integrations > GitHub** to see every GitHub account your workspace has connected.
+
+<Steps>
+  <Step title="Click Connect to add your first account">
+    <Frame>
+    ![The GitHub card in Settings > Integrations, marked Not connected, with a Connect button](/images/integrations/how-to-integrate-with-github/integrations-1-connect.png)
+    </Frame>
+  </Step>
+  <Step title="Add, rename or disconnect accounts">
+    Once an account is connected, the card reads **Connected** and lists it.
+
+    - **Add account** connects another GitHub account or organization.
+    - The pencil renames the account as Superflow shows it.
+    - The trash icon disconnects it.
+
+    <Frame>
+    ![The GitHub card marked Connected, listing the Acme Agency account with rename and disconnect icons and an Add account button](/images/integrations/how-to-integrate-with-github/integrations-2-connected.png)
+    </Frame>
+  </Step>
+  <Step title="Check what stops before you disconnect">
+    The confirmation lists each project whose deploy checks will stop, with the repository it is linked to. Pull request reviews for those projects stop too, and so do workflows started by that account's events.
+
+    <Frame>
+    ![The Disconnect Acme Agency confirmation listing two projects whose deploy checks will stop](/images/integrations/how-to-integrate-with-github/integrations-3-disconnect.png)
+    </Frame>
+
+    GitHub keeps the Superflow app installed until you remove it in GitHub.
+  </Step>
+</Steps>
+
+## Troubleshooting
+
+**I do not see the GitHub buttons.** GitHub is in beta. [Contact support](/dashboard/navigating-the-support-section) to have it turned on for your workspace.
+
+**My repository is not in the list.** Only repositories the Superflow app can open are listed. Give it access to the repository in your [GitHub installation settings](https://github.com/settings/installations), then open the list again. A change in GitHub can take a minute to show. You can also type the repository as `owner/name` and pick **Use "owner/name"**.
+
+**I see "Superflow cannot open this repository."** The Superflow app has no access to that repository in GitHub. Give it access there, then try again.
+
+**No check ran after a deploy.** Check these in order:
+
+- **Did GitHub record a deployment?** Look under **Deployments** on the repository's page. A push alone starts nothing.
+- **Was it a production deploy?** The environment must be named `production`, `Production` or `github-pages`.
+- **Did the deployment succeed?** A failed deployment starts nothing.
+- **Is Monitoring on for the site?** Deploy checks come with Monitoring.
+- **Is the GitHub account still connected?** If the Deploy checks section shows the removed-account warning, click **Reconnect**.
+- **Was another check running?** The deploy check starts once that one ends.
+
+**A pull request got no review.** See [which pull requests get no review](#which-pull-requests-get-no-review). The common causes: the pull request comes from a fork, its preview deployed before the pull request was opened, or **Pull request reviews** is off.
+
+**The review says it checked the live site.** The pull request had no preview deployment, so Superflow checked the site your project points at. Those results do not include the pull request's changes. To get reviews of the changes themselves, use a host that builds a preview for each pull request and reports it to GitHub.
+
+**The review comment shows up but the check does not.** The Superflow app lacks permission to write checks on that repository. Review the app's permissions in your [GitHub installation settings](https://github.com/settings/installations).
+
+**Your site deploys through Vercel.** You can link the Vercel project instead. See [how to integrate with Vercel](/Integrations/how-to-integrate-with-vercel).
