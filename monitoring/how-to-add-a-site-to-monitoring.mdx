@@ -1,0 +1,280 @@
+---
+title: "How to add a site to Monitoring"
+sidebarTitle: "Add a site to Monitoring"
+description: "Use the Monitoring list, add a site by its address, and turn Monitoring on or off for a site."
+icon: "plus"
+---
+
+In this article, you will learn how to read the Monitoring list, add a new site by its address, turn Monitoring on for a project you already have, and turn it off again.
+
+<Note>
+  Turning Monitoring off and deleting a site are for workspace admins. Any workspace member can rename a site.
+</Note>
+
+## The Monitoring list
+
+Click **Monitoring** in the sidebar, under **Maintenance**. The list shows every site in your workspace, with the most recently checked site first.
+
+<Frame>
+  ![The Monitoring list with six sites, four with Monitoring on and two with Monitoring off](/images/monitoring/how-to-add-a-site-to-monitoring/01-monitoring-list.png)
+</Frame>
+
+The header shows how many sites you have and holds two actions. **Configure checks** opens your agents in Settings. **Add site** adds a new site by its address.
+
+### Columns
+
+| Column | What it shows |
+| --- | --- |
+| **Name** | The site's name. Hover it to also see the site's domain. |
+| **Status** | Whether Monitoring is on for the site, or what its check is doing right now. |
+| **Last updated** | When the site's last check started, such as "2h ago". Older checks show a date. A site that was never checked shows `--`. |
+| **Issues** | How many checks are failing. |
+| **Score** | The site's latest score, from 0 to 100, in a ring. The ring is empty until the site has a score. |
+
+At the end of each row, the arrow icon opens the live site in a new tab and the three-dot menu holds the row's actions.
+
+### Status values
+
+| Status | Meaning |
+| --- | --- |
+| **On** | Monitoring is on for the site. |
+| **Off** | Monitoring is off for the site. |
+| **Queued** | A check is waiting to start. |
+| **Running** | A check is in progress. |
+| **Failed** | The site's last check failed. |
+
+### Open a site
+
+Click anywhere on a row to open the site's Monitoring page. If the site is not monitored yet, clicking its row opens **Turn on Monitoring** instead.
+
+### Search and filter
+
+Type in **Search** to find a site by its name or domain.
+
+Click **All filters** (or press `F`), then **Status**, and choose **All sites**, **On** or **Off**.
+
+<Frame>
+  ![The All filters menu open on Status, with the choices All sites, On and Off](/images/monitoring/how-to-add-a-site-to-monitoring/02-all-filters.png)
+</Frame>
+
+If nothing matches, the list says **No sites match**. Click **Clear filters** to see every site again.
+
+## Add a site by its address
+
+Use this to monitor a site that is not a project in Superflow yet. There is nothing to install on the site.
+
+<Steps>
+  <Step title="Click Add site">
+    On the Monitoring list, click **Add site** in the top right. The **Add a site to Monitoring** dialog opens.
+  </Step>
+
+  <Step title="Enter the site's address">
+    Type the address in **Website**, for example `example.com`. It must be a public website.
+
+    <Frame>
+      ![The Add a site to Monitoring dialog with a website address, the checks, and the Daily schedule selected](/images/monitoring/how-to-add-a-site-to-monitoring/03-add-site.png)
+    </Frame>
+  </Step>
+
+  <Step title="Choose the checks">
+    Under **Checks**, tick the checks you want to run on the site. Use **Search checks** to find one. **Uptime** is ticked by default and looks at the site every 5 minutes.
+  </Step>
+
+  <Step title="Choose a schedule">
+    Under **Schedule**, pick **Daily**, **Weekly** or **Off**. Daily is selected by default. With **Off**, checks run only on deploys and when you click **Run check**.
+  </Step>
+
+  <Step title="Review the plan line and click Add site">
+    The line above the buttons tells you how the site fits your plan, for example **Included (5 of 5)**. If the site adds to your bill, the button shows the price before you confirm. If your plan does not include Monitoring, the dialog says **Monitoring needs Growth or Scale** and links to **See plans**.
+
+    Click **Add site**.
+  </Step>
+
+  <Step title="See the first check">
+    Superflow opens the new site's Monitoring page, where its first check shows. The site is now in your Monitoring list with the status **On**.
+
+    <Frame>
+      ![The Monitoring page of a site that was just added, showing its first check with a score and site facts](/images/monitoring/how-to-add-a-site-to-monitoring/04-first-check.png)
+    </Frame>
+  </Step>
+</Steps>
+
+<Tip>
+  If the address you enter already belongs to one of your projects, Superflow opens **Turn on Monitoring** for that project instead of adding a second site.
+</Tip>
+
+## Turn Monitoring on for a site you already have
+
+Your website projects appear in the Monitoring list with the status **Off** until you turn Monitoring on.
+
+<Steps>
+  <Step title="Open the row's menu and click Turn on Monitoring">
+    Find the site in the list, click the three-dot menu at the end of its row, and click **Turn on Monitoring**.
+
+    <Frame>
+      ![The row menu of a site with Monitoring off, showing Turn on Monitoring](/images/monitoring/how-to-add-a-site-to-monitoring/05-turn-on-row-menu.png)
+    </Frame>
+  </Step>
+
+  <Step title="Choose the checks and the schedule">
+    The **Turn on Monitoring** dialog shows the site's name. Tick the **Checks** to run and pick a **Schedule**, the same way as when you add a site. The line below the schedule shows whether the site is included in your plan or what it costs.
+
+    <Frame>
+      ![The Turn on Monitoring dialog for Juniper Interiors with checks, schedule and the plan line](/images/monitoring/how-to-add-a-site-to-monitoring/06-turn-on-monitoring.png)
+    </Frame>
+  </Step>
+
+  <Step title="Click Turn on Monitoring">
+    The site's status changes to **On**. If the site has never been checked, its first check starts.
+  </Step>
+</Steps>
+
+### Other places to turn Monitoring on
+
+- **On the site's Monitoring page.** Click the **Monitoring** switch in the header. The same **Turn on Monitoring** dialog opens.
+
+  <Frame>
+    ![The header of a site's Monitoring page with the Monitoring switch, Run check, download, share and settings](/images/monitoring/how-to-add-a-site-to-monitoring/07-site-page-switch.png)
+  </Frame>
+
+- **In the project.** Open the project and click **Monitoring**. If the project is not monitored yet, the tab says **Not in Monitoring yet**. Click **Enable monitoring** to go to the Monitoring page, where **Turn on Monitoring** opens for that project.
+
+  <Frame>
+    ![A project's Monitoring tab that says Not in Monitoring yet, with an Enable monitoring button](/images/monitoring/how-to-add-a-site-to-monitoring/16-project-monitoring-tab.png)
+  </Frame>
+
+- **In the project's settings.** Go to **Settings**, then **Scheduled checks** under **Monitoring**. For a project that is not monitored yet, the switch takes you to the same place. Once the project is monitored, **Advanced** in that section holds **Turn on Monitoring** and **Turn off Monitoring**.
+
+- **From a locked report.** On a site with Monitoring off, open the **Locked** section in the issues list. Click **Turn on Monitoring** if your plan covers the site, or **Upgrade to unlock** if it does not.
+
+## The row menu
+
+Click the three-dot menu at the end of a row to act on a site.
+
+<Frame>
+  ![The row menu of a monitored site with Rename site, Turn off Monitoring and Delete site](/images/monitoring/how-to-add-a-site-to-monitoring/08-row-menu.png)
+</Frame>
+
+| Action | What it does |
+| --- | --- |
+| **Rename site** | Changes the name shown for the site. |
+| **Turn off Monitoring** | Turns Monitoring off for the site right away. Shown when Monitoring is on. |
+| **Turn on Monitoring** | Opens the **Turn on Monitoring** dialog. Shown when Monitoring is off. |
+| **Delete site** | Removes a site you added by its address, along with its reports. |
+
+An action you cannot use is greyed out. Hover it to see why:
+
+- **Only workspace admins can change Monitoring.**
+- **This site is a project. Delete it from its project settings.** A project stays in the list. You can turn its Monitoring off, but you delete it from the project itself.
+- **This site exists only for Monitoring. Delete it instead.** A site you added by its address has no project behind it, so you delete it rather than turn it off.
+
+### Rename a site
+
+Click **Rename site**, type the new name in **Site name**, and click **Save**.
+
+<Frame>
+  ![The Rename site dialog with the Site name field](/images/monitoring/how-to-add-a-site-to-monitoring/09-rename-site.png)
+</Frame>
+
+## Turn Monitoring off
+
+There are two ways to turn Monitoring off. They differ in when it ends.
+
+### At the end of your billing cycle
+
+<Steps>
+  <Step title="Click the Monitoring switch on the site's page">
+    Open the site and click the **Monitoring** switch in the header. The **Turn off Monitoring** dialog opens.
+
+    <Frame>
+      ![The Turn off Monitoring dialog saying Monitoring stays on until the end of the billing cycle](/images/monitoring/how-to-add-a-site-to-monitoring/10-turn-off-from-site-page.png)
+    </Frame>
+  </Step>
+
+  <Step title="Read when Monitoring ends and confirm">
+    For a site you pay for, the dialog says Monitoring stays on until the end of your billing cycle and gives the date. Everything stays, and it unlocks again if you turn Monitoring back on.
+
+    For a site that is included in your plan, the dialog says Monitoring turns off right away and the included slot is free to use on another site.
+
+    Click **Turn off Monitoring**.
+  </Step>
+</Steps>
+
+### What "Monitoring ends" means
+
+When Monitoring is set to end at the close of your billing cycle, the list shows **Monitoring ends** and the date next to the site's name. Until that date the site stays **On** and works as before. On that date Monitoring turns off for the site.
+
+<Frame>
+  ![The Monitoring list with Monitoring ends Dec 31, 2026 next to Summit Legal](/images/monitoring/how-to-add-a-site-to-monitoring/12-monitoring-ends.png)
+</Frame>
+
+Changed your mind? Open the site's page. The switch shows **Ends** and the date beside it. Click it to keep Monitoring. In the project's settings, the same action is called **Keep Monitoring**.
+
+### Right away
+
+<Steps>
+  <Step title="Click Turn off Monitoring in the row menu">
+    On the Monitoring list, open the site's three-dot menu and click **Turn off Monitoring**.
+  </Step>
+
+  <Step title="Confirm">
+    The dialog tells you what happens: Monitoring turns off for the site now, its report shows two findings and locks the rest, and its Monitoring billing stops now with no refund. Click **Turn off**.
+
+    <Frame>
+      ![The Turn off Monitoring confirmation opened from the list](/images/monitoring/how-to-add-a-site-to-monitoring/11-turn-off-from-list.png)
+    </Frame>
+  </Step>
+</Steps>
+
+You can do the same from the site's page: click the settings gear in the header and use **Turn off Monitoring** at the bottom of the panel.
+
+## Delete a site
+
+You can delete a site that you added by its address. A site that is a project is deleted from its project settings instead.
+
+<Steps>
+  <Step title="Click Delete site in the row menu">
+    Open the site's three-dot menu and click **Delete site**.
+  </Step>
+
+  <Step title="Confirm">
+    The site leaves Monitoring and its reports are deleted. Any Monitoring charge for it stops now, with no refund. Click **Delete site**.
+
+    <Frame>
+      ![The Delete this site confirmation for Lakeside Vet](/images/monitoring/how-to-add-a-site-to-monitoring/13-delete-site.png)
+    </Frame>
+  </Step>
+</Steps>
+
+<Warning>
+  Deleting a site cannot be undone.
+</Warning>
+
+### Delete several sites at once
+
+When your workspace has at least one site added by its address, admins see a checkbox on each row. Only sites added by their address can be ticked.
+
+Tick the sites you want to remove. The toolbar shows how many are selected, with **Clear** and **Delete**. Click **Delete** and confirm.
+
+<Frame>
+  ![One site selected in the Monitoring list, with 1 selected, Clear and Delete in the toolbar](/images/monitoring/how-to-add-a-site-to-monitoring/14-bulk-delete.png)
+</Frame>
+
+## When the list is empty
+
+If your workspace has no sites yet, the list says **No sites yet**. Click **Add site** to add your first one.
+
+<Frame>
+  ![The empty Monitoring list with the message No sites yet and an Add site button](/images/monitoring/how-to-add-a-site-to-monitoring/15-empty-list.png)
+</Frame>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Agents and checks" icon="list-check" href="/monitoring/agents-and-checks">
+    Choose which checks run on a site.
+  </Card>
+  <Card title="Settings and alerts" icon="bell" href="/monitoring/settings-and-alerts">
+    Set the schedule, deploy checks and where reports go.
+  </Card>
+</CardGroup>
