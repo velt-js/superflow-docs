@@ -84,6 +84,7 @@
             "icon": "plug",
             "pages": [
               "mcp/overview",
+              "mcp/quickstart",
               "mcp/claude",
               "mcp/chatgpt",
               "mcp/cursor",
@@ -95,6 +96,45 @@
               "mcp/playbooks-and-prompts",
               "mcp/safety-and-limits",
               "mcp/troubleshooting"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Monitoring",
+        "icon": "heart-pulse",
+        "groups": [
+          {
+            "group": "Overview",
+            "icon": "heart-pulse",
+            "pages": [
+              "monitoring/overview",
+              "monitoring/how-to-add-a-site-to-monitoring"
+            ]
+          },
+          {
+            "group": "Checks",
+            "icon": "robot",
+            "pages": [
+              "monitoring/agents-and-checks",
+              "monitoring/scans"
+            ]
+          },
+          {
+            "group": "Results",
+            "icon": "list-check",
+            "pages": [
+              "monitoring/issues",
+              "monitoring/history",
+              "monitoring/comparisons"
+            ]
+          },
+          {
+            "group": "Reports & Alerts",
+            "icon": "file-lines",
+            "pages": [
+              "monitoring/reports",
+              "monitoring/settings-and-alerts"
             ]
           }
         ]

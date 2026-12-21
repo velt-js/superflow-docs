@@ -4,9 +4,11 @@ description: "Connect Claude, ChatGPT, Cursor, Gemini CLI or any MCP client to y
 icon: "plug"
 ---
 
-The Superflow MCP server lets your AI assistant work inside your Superflow workspace. Once it is connected, you can ask in plain words and the assistant reads and works through your site feedback, checks what is broken, runs the AI review agents and hands work to Jira or Slack, from the chat or the editor.
+The Superflow MCP server lets your AI assistant work inside your Superflow workspace. Once it is connected, you can ask in plain words and the assistant reads and works through your site feedback, checks what is broken, runs the AI review agents and starts Monitoring checks, from the chat or the editor.
 
 [Model Context Protocol](https://modelcontextprotocol.io) (MCP) is the open standard these assistants use to talk to outside tools.
+
+New here? The [quickstart](/mcp/quickstart) takes you from nothing to your first answers.
 
 ## What you can ask for
 
@@ -20,13 +22,15 @@ The Superflow MCP server lets your AI assistant work inside your Superflow works
 
 > Estimate a run of the Pre-Launch pack on Acme, then run it.
 
-> Create a project for northwind-dental.com, invite dana@northwind-dental.com and give me the install snippet.
+> Create a project for northwind-dental.com and give me the install snippet.
 
-> Post the open critical comments on Acme to #design-feedback.
+> Run a Monitoring check on acme-dental.com now and tell me what failed.
 
 <Info>
-  **The assistant acts as you.** It sees only what your Superflow account can see, in one workspace, and only with the permissions you approve. Anything that changes data, sends email or spends AI credits shows you a preview and asks first.
+  **The assistant acts as you.** It sees only what your Superflow account can see, in one workspace, and only with the permissions you approve. Deletes, bulk changes and agent runs show you a preview and wait for your yes. See [safety and limits](/mcp/safety-and-limits).
 </Info>
+
+Some jobs stay in Superflow on purpose. The assistant cannot invite or remove people, create API keys, make review links, connect Slack or Jira or post to them, or take a payment. See [what the assistant cannot do](/mcp/safety-and-limits#what-the-assistant-cannot-do).
 
 ## At a glance
 
@@ -34,7 +38,7 @@ The Superflow MCP server lets your AI assistant work inside your Superflow works
 | --- | --- |
 | **Server URL** | `https://api.usesuperflow.ai/mcp` |
 | **Package** | [`@usesuperflow/mcp`](https://www.npmjs.com/package/@usesuperflow/mcp) on npm, Node.js 20 or later |
-| **Tools** | 101: 45 that only read, 56 that change data. See the [tool reference](/mcp/tools). |
+| **Tools** | 86: 40 that only read, 46 that change data. See the [tool reference](/mcp/tools). |
 | **Prompts and resources** | 11 prompts and 6 resources. See [playbooks and prompts](/mcp/playbooks-and-prompts). |
 | **Permissions** | 16, chosen when you sign in or create a key. See [API keys and permissions](/mcp/api-keys-and-permissions). |
 | **Sign-in** | OAuth with automatic client registration, or a Superflow API key |
@@ -95,20 +99,14 @@ There is one Superflow MCP server. You reach it either directly, by signing in f
 
 ## The consent screen
 
-When your AI tool connects, Superflow opens in the browser. Sign in (or sign up), check the **workspace** the connection is for, and look at the permissions it asks for. You can untick any of them. Approve, and the tool loads the Superflow tools it is allowed to use.
+When your AI tool connects, Superflow opens in the browser. Sign in to your Superflow account, check the **workspace** the connection is for, and look at the permissions it asks for. The permissions that only read start ticked. The others start unticked, so tick the ones you want the assistant to have. Approve, and the tool loads the Superflow tools it is allowed to use.
+
+You need a Superflow account with a workspace before you connect. You cannot create an account or a workspace from this screen.
 
 A connection belongs to one workspace. To use a second workspace, connect again and pick it.
 
 <Note>
-  **The screen lists only what your AI tool asks for.** You can untick permissions there but not add new ones. If your tool asks for no permission in particular, Superflow offers Read workspace, Read projects, Read comments, Read agents, Read analytics, Run agents and Import findings. That is enough to read, report and run reviews, but not to resolve or reply. If you need **Edit comments** or another write permission and the screen does not list it, [create an API key](/mcp/api-keys-and-permissions) with it, or sign in with the [package](/mcp/local-package) and name it with `login --scope`.
+  **The screen lists only what your AI tool asks for.** You can tick and untick permissions there but not add new ones. If your tool asks for no permission in particular, Superflow lists Read workspace, Read projects, Read comments, Read agents, Read analytics, Run agents and Import findings. The five read permissions start ticked, which is enough to read and report. Run agents and Import findings start unticked: tick them if the assistant should run reviews or import findings. None of the seven lets it resolve or reply. If you need **Edit comments** or another write permission and the screen does not list it, [create an API key](/mcp/api-keys-and-permissions) with it, or sign in with the [package](/mcp/local-package): its `login` asks for Edit comments and the other write permissions most tools use, and `login --scope` names any other.
 </Note>
 
-## Try it without an account
-
-A demo endpoint needs no sign-in. It offers two tools that start a free Superflow review of any public URL and read back the findings:
-
-```
-https://api.usesuperflow.ai/mcp/try
-```
-
-Add it the same way as the main server. It is a quick way to check that a new client can reach Superflow at all, or to show someone what a review returns before they connect a workspace.
+A sign-in can never be given Invite people, Remove people, Read integrations or Use integrations. No tool needs them.

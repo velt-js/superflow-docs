@@ -1,0 +1,122 @@
+---
+title: "Monitoring"
+sidebarTitle: "Overview"
+description: "Monitoring checks your client sites on a schedule and after every deploy, scores each one, and keeps a history you can compare and share."
+icon: "wave-pulse"
+---
+
+Monitoring runs automated checks on your live sites so you find problems before your clients do. You pick the checks and the schedule. Superflow does the rest and keeps a record of every result.
+
+It is made for agencies and teams that look after sites once they are live. You do not need to install anything on a site to monitor it. Its address is enough.
+
+## What Monitoring does for a site
+
+- **Checks the site for you.** Your checks run on a schedule (daily or weekly) and whenever you click **Run check**. With deploy checks set up, they also run each time the site deploys to production.
+- **Scores the site.** Each check gives the site a score from 0 to 100 and a list of the issues it found, grouped by check.
+- **Keeps versions.** Results are saved as versions. You can open any version, see how the score moved, and compare two versions.
+- **Watches uptime.** The Uptime check looks at the home page every 5 minutes and flags the site as down when it fails to answer twice in a row.
+- **Reports to clients.** You can add client emails to a site and send them its reports.
+
+## Where to find it
+
+| Place | What you see |
+| --- | --- |
+| **Monitoring** in the sidebar, under **Maintenance** | Every site in your workspace in one list, with its status, issues and score. |
+| A site's Monitoring page | Click a site in the list. You see its latest version, its score history and its issues. |
+| A project's **Monitoring** tab | The same view, inside the project. |
+| A project's **Reports** tab | The reports for that project. |
+| A project's **Activity logs** tab | A timeline of what happened on the site. |
+| **Settings** in a project, under **Monitoring** | The site's checks, scheduled checks, deploy checks and change history. |
+
+## How it fits together
+
+<Steps>
+  <Step title="Start from the Monitoring list">
+    Click **Monitoring** in the sidebar. Each row is one site. **Status** shows whether Monitoring is on, **Issues** shows how many checks are failing, and **Score** shows the latest score. Click **Add site** to monitor a new site.
+
+    <Frame>
+      ![The Monitoring list with six client sites, their status, issues and score](/images/monitoring/overview/01-monitoring-list.png)
+    </Frame>
+
+    To add a site or turn Monitoring on for one, see [How to add a site to Monitoring](/monitoring/how-to-add-a-site-to-monitoring).
+  </Step>
+
+  <Step title="Open a site to see its latest version">
+    Click a row. The page opens on the latest version. At the top you see when the site was checked and how the score changed since the version before. Below that are the site facts (**Failing checks**, **Uptime**, **Pages tracked**, **Client emails**), the score with its history, and the issues grouped by check.
+
+    The header holds the **Monitoring** switch, **Run check**, the download menu, **Share score** and the settings gear.
+
+    <Frame>
+      ![A site's Monitoring page showing Version 6, a score of 88, the score history and issues grouped by check](/images/monitoring/overview/02-site-version-page.png)
+    </Frame>
+  </Step>
+
+  <Step title="Look back through the versions">
+    Open the version menu and click **View all versions**. The table lists every version with its status, when it was last updated, what changed and its score. Click a version to open it, or use **Compare version** on the site page to put two versions side by side.
+
+    <Frame>
+      ![The versions table for a site, listing Version 6 down to Version 1 with status, changes and score](/images/monitoring/overview/03-versions.png)
+    </Frame>
+  </Step>
+
+  <Step title="Work on the site from its project">
+    If the site is also a project, open the project and click **Monitoring**. You get the same versions, score and issues next to the project's **Comments**, **Reports**, **Activity logs** and **Settings**.
+
+    <Frame>
+      ![A project's Monitoring tab showing the same version, score and issues inside the project](/images/monitoring/overview/04-project-monitoring-tab.png)
+    </Frame>
+  </Step>
+</Steps>
+
+## Monitoring on and Monitoring off
+
+Every site in the list is either **On** or **Off**. A site that is off keeps its place in the list, and nothing it already has is deleted. When you turn Monitoring back on, everything unlocks again.
+
+| | Monitoring on | Monitoring off |
+| --- | --- | --- |
+| Issues in the report | Every issue is shown. | Two issues are shown in full. The rest sit in a **Locked** section. |
+| Page checks | Unlimited checks. | A monthly allowance of free page checks. |
+| Deploy checks | Available | Comes with Monitoring |
+| Emailing reports to clients | Available | Comes with Monitoring |
+| Slack and webhook reports | Available | Comes with Monitoring |
+
+On a site that is off, open the **Locked** section to see how many checks are hidden. From there you can turn Monitoring on, or upgrade if your plan does not cover the site.
+
+<Frame>
+  ![A site with Monitoring off. The Locked section shows three more checks locked and a Turn on Monitoring button](/images/monitoring/overview/05-monitoring-off.png)
+</Frame>
+
+<Info>
+  What Monitoring costs depends on your plan. The dialog that turns Monitoring on shows whether the site is included in your plan or what it adds, before you confirm. For your plan and usage, go to **Settings > Billing**.
+</Info>
+
+## In this section
+
+<CardGroup cols={2}>
+  <Card title="Add a site to Monitoring" icon="plus" href="/monitoring/how-to-add-a-site-to-monitoring">
+    Use the Monitoring list, add a site by its address, and turn Monitoring on or off.
+  </Card>
+  <Card title="Agents and checks" icon="list-check" href="/monitoring/agents-and-checks">
+    The checks that run on a site and how to choose them.
+  </Card>
+  <Card title="Scans" icon="magnifying-glass" href="/monitoring/scans">
+    How a check runs, when it starts, and how to run one yourself.
+  </Card>
+  <Card title="Issues" icon="triangle-exclamation" href="/monitoring/issues">
+    Read, filter and work through the issues a check finds.
+  </Card>
+  <Card title="History" icon="clock-rotate-left" href="/monitoring/history">
+    A site's versions and its score over time.
+  </Card>
+  <Card title="Comparisons" icon="code-compare" href="/monitoring/comparisons">
+    Compare two versions of a site to see what changed.
+  </Card>
+  <Card title="Reports" icon="file-lines" href="/monitoring/reports">
+    Share results with your clients.
+  </Card>
+  <Card title="Settings and alerts" icon="bell" href="/monitoring/settings-and-alerts">
+    Set the schedule, deploy checks and uptime, and choose where reports go.
+  </Card>
+</CardGroup>
+
+You can also work with Monitoring from your AI assistant. See the [MCP quickstart](/mcp/quickstart).

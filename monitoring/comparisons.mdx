@@ -1,0 +1,180 @@
+---
+title: "Comparisons"
+description: "Compare two versions of a site to see what changed on each page and which checks were failing."
+icon: "code-compare"
+---
+
+In this article, you will learn how to compare two versions of a site with **Compare version**: how to pick the versions and the page, how to read what changed, and how to pin a version as your baseline.
+
+A version is a saved state of your site. If versions are new to you, start with [Version history](/monitoring/history).
+
+<Note>
+Comparing versions is part of Monitoring. On a site with Monitoring off, the comparison is locked. See [When the comparison is locked](#when-the-comparison-is-locked).
+</Note>
+
+## Open a comparison
+
+<Steps>
+  <Step title="Open a site in Monitoring and click Compare version">
+    The button is at the top right of the site's page, next to the version menu. It compares the version on screen with the one before it.
+
+    To compare an older version, open that version from the version menu first, then click **Compare version**.
+
+    <Frame>
+    ![The top of a site's page with the Version 6 menu and the Compare version button](/images/monitoring/comparisons/01-compare-version-button.png)
+    </Frame>
+  </Step>
+  <Step title="Read the comparison">
+    The comparison opens on a page that changed. On the left you see the page as the newer version captured it, with a numbered box around each change. On the right, **Compare** names the two versions, and the **What changed** tab lists the changes.
+
+    <Frame>
+    ![The comparison of Version 6 with Version 5: the home page with a numbered box on the changed heading, and the list of changes on the right](/images/monitoring/comparisons/02-compare-view.png)
+    </Frame>
+  </Step>
+</Steps>
+
+<Info>
+**Compare version** is greyed out while the result on screen has no saved version to compare.
+</Info>
+
+## Pick the versions to compare
+
+Under **Compare** you see two versions with the word **with** between them.
+
+<Steps>
+  <Step title="Click the second version to pick what to compare with">
+    The menu lists the older versions of the site. Click one to compare with it.
+
+    | Badge | What it means |
+    | --- | --- |
+    | **Previous** | The version the site was at just before the one you opened. This is the default. |
+    | **Baseline** | The version you pinned as your baseline. |
+
+    When a site has many versions, click **Load older versions** at the bottom of the menu.
+
+    <Frame>
+    ![The menu under with, listing Version 5 marked Previous, Version 4, Version 3 marked Baseline, Version 2 and Version 1](/images/monitoring/comparisons/03-compare-with-menu.png)
+    </Frame>
+  </Step>
+  <Step title="Click the first version to open another version">
+    The first menu changes the version you are looking at. The comparison then starts again from that version.
+  </Step>
+</Steps>
+
+## Pick the page
+
+The bar above the capture names the page you are looking at. Click it to pick another page.
+
+<Frame>
+![The page menu with a Search box, a filter button, and two changed pages with their number of changes](/images/monitoring/comparisons/05-page-picker.png)
+</Frame>
+
+- The menu lists the pages that changed, each with its number of changes.
+- Type in **Search** to find a page.
+- Click the filter button to filter by **Page state** (**Changed**, **Added**, **Removed**, **Failed** or **Unchanged**) or by **Change kind** (**Visual**, **Content**, **Scripts**, **Styles**, **Metadata**, **Links**, **Images** or **Status**).
+
+Pages that did not change are hidden at first. Turn on **Unchanged** under **Page state** to list them. They are marked with a green tick.
+
+## What the comparison shows
+
+### What changed
+
+The **What changed** tab lists the changes on the page in cards, by kind.
+
+| Card | What it lists |
+| --- | --- |
+| **Highlighted changes** | The changes you can see on the page, numbered. Each number matches a box on the capture. A changed text shows the old words in red and the new words in green. |
+| **Content changes** | Text that was removed, struck through in red, and text that was added, in green. |
+| Other cards | Changes you cannot see on the page itself, such as a script that changed. |
+
+### What broke
+
+The **What broke** tab lists the checks that were failing on that version, grouped by agent. Use **Search** and the filter button to narrow the list, and click a check to open it.
+
+<Frame>
+![The What broke tab with the failing checks of Link Checker, Proofreader, AI Visibility and Image Inspector](/images/monitoring/comparisons/07-what-broke.png)
+</Frame>
+
+To work through failing checks, see [Issues](/monitoring/issues).
+
+## Change how the two versions are shown
+
+A small toolbar floats at the bottom of the capture.
+
+<Frame>
+![The floating toolbar with the desktop and mobile buttons, the compare mode menu open, and the show highlights button](/images/monitoring/comparisons/04-compare-modes.png)
+</Frame>
+
+| Control | What it does |
+| --- | --- |
+| Desktop and mobile buttons | Switch between the desktop capture and the mobile capture of the page. |
+| Compare mode menu | Picks how the two versions are shown. See the table below. |
+| **Show highlights** (the eye) | Shows or hides the boxes and notes on the changes. |
+
+| Compare mode | What you see |
+| --- | --- |
+| **Highlight changes** | The newer capture with a numbered box around each change. This is the default. |
+| **Overlay** | The newer capture laid over the older one. You set how see-through it is. |
+| **Split view** | Both captures in one frame, with a divider you move from side to side. |
+| **Side by side** | The older capture on the left and the newer one on the right. |
+
+<Frame>
+![Side by side mode with the older home page on the left and the newer one on the right, the same three changes boxed on both](/images/monitoring/comparisons/06-side-by-side.png)
+</Frame>
+
+Click **Full screen** in the header for a larger view of the page. There you can zoom in and out, move to the previous or next page, and click **Close full screen** to come back.
+
+## Leave the comparison
+
+Click the site's name in the breadcrumb at the top, or use your browser's Back button.
+
+To see what else happened on this version, click **Activity for this version** in the header. It opens the project's **Activity logs** for that version. See [Version history](/monitoring/history#activity-logs).
+
+## Changes in the versions table
+
+You do not have to open a comparison to see how much a version changed. In the versions table, the **Changes** column shows how many changes each version has and on how many pages, such as **6 changes · 2 pages**. See [Version history](/monitoring/history#the-versions-table).
+
+## Pin a baseline
+
+A baseline is a version you mark as your point of reference, for example the site on the day it went live. It is marked **Baseline** in the versions table and in the **with** menu, so you can compare any later version with it in two clicks.
+
+<Steps>
+  <Step title="Open the version in a comparison and click the three dots in the header">
+    <Frame>
+    ![The three dots menu in the comparison header with the Pin as baseline option](/images/monitoring/comparisons/09-version-actions.png)
+    </Frame>
+  </Step>
+  <Step title="Click Pin as baseline">
+    A site has one baseline at a time. To remove it, open the same menu on the pinned version and click **Unpin baseline**.
+  </Step>
+</Steps>
+
+The same menu can hold two more options:
+
+- **Delete**, on a finished version that is neither the latest nor the baseline. Superflow asks "Delete this version?" first.
+- **Cancel check**, on a version a check is still capturing.
+
+<Warning>
+Deleting a version removes its captures and changes. This cannot be undone.
+</Warning>
+
+## When the comparison is locked
+
+On a site with Monitoring off, the comparison opens but shows no captures and no changes. You see "Side-by-side diffs are part of Monitoring." with a button that reads **Upgrade to unlock**, or **Turn on Monitoring** when your plan already includes the site. **Full screen** is off too.
+
+<Frame>
+![A locked comparison with the message Side-by-side diffs are part of Monitoring and an Upgrade to unlock button](/images/monitoring/comparisons/08-compare-locked.png)
+</Frame>
+
+To turn Monitoring on for the site, see [How to add a site to Monitoring](/monitoring/how-to-add-a-site-to-monitoring).
+
+A version can also be older than the history your plan keeps. The comparison then reads "This version is older than the history your plan keeps." with a **See plans** link.
+
+<CardGroup cols={2}>
+  <Card title="Version history" icon="clock-rotate-left" href="/monitoring/history">
+    Open older versions and read the score over time.
+  </Card>
+  <Card title="Reports" icon="file-lines" href="/monitoring/reports">
+    Turn a version's results into a report for your client.
+  </Card>
+</CardGroup>

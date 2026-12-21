@@ -1,0 +1,144 @@
+---
+title: "Version history"
+sidebarTitle: "Version history"
+description: "Open an older version of a site, read the versions table and the score history, and follow what happened in Activity logs."
+icon: "clock-rotate-left"
+---
+
+In this article, you will learn what a version is, how to open an older one, how to read the versions table and the score history chart, and how the **Activity logs** tab differs from versions.
+
+## What a version is
+
+A version is a saved state of your site. It keeps the pages as they looked at that moment, what changed since the version before, the score, and the results of the checks.
+
+- The first check of a site saves **Version 1**.
+- A later check that finds changed pages saves a new version: **Version 2**, **Version 3**, and so on.
+- A check that finds no changes saves no new version. The site stays on the version it already has, and the page tells you when it was last checked.
+
+So the number of versions tells you how many times the site changed, not how many times it was checked. To learn what starts a check, see [Scans](/monitoring/scans).
+
+## Open another version
+
+<Steps>
+  <Step title="Open a site in Monitoring and click the version name in the breadcrumb">
+    The menu lists the site's versions, newest first. Each row shows when the version was saved and its score. **Latest** marks the newest version, and a tick marks the one on screen.
+
+    The **Version** button to the left of **Compare version** opens the same menu.
+
+    <Frame>
+    ![The version menu listing Version 6 to Version 1 with their scores, the Latest badge and View all versions](/images/monitoring/history/01-version-menu.png)
+    </Frame>
+  </Step>
+  <Step title="Click a version to open it">
+    The page now shows that version: its facts, its score and its issues. To get back, open the menu again and click the version marked **Latest**.
+  </Step>
+</Steps>
+
+To read a version's results, see [Issues](/monitoring/issues).
+
+## The versions table
+
+The table lists every version of a site on one page. To open it, click **View all versions** at the bottom of the version menu, or click the site's name in the breadcrumb.
+
+<Frame>
+![The versions table for Northwind Dental with the Version, Status, Last updated, Changes and Score columns](/images/monitoring/history/02-versions-table.png)
+</Frame>
+
+| Column | What it shows |
+| --- | --- |
+| **Version** | The version's name, with a **Latest** or **Baseline** badge when it has one. |
+| **Status** | **Completed** for a finished version. **Running** while a check is still working on it. **Failed** when the check could not finish. |
+| **Last updated** | When the version was last updated. |
+| **Changes** | How many changes the check found and on how many pages, such as **6 changes · 2 pages**. **No changes** when it found none. The first version shows how many pages were captured. While a check is running, this column shows its step, such as **Capturing 40%** or **Finalizing**. |
+| **Score** | The site's score for that version. |
+
+Click a row to open that version. When a site has many versions, click **Load older versions** under the table.
+
+A site that has not been checked yet shows **No versions yet**.
+
+### The Latest and Baseline badges
+
+| Badge | What it means |
+| --- | --- |
+| **Latest** | The newest version of the site. |
+| **Baseline** | The version you pinned as your point of reference. A site has one baseline at a time. It is marked in the compare menu, and it cannot be deleted while it is pinned. |
+
+You pin a baseline from the comparison view. See [Comparisons](/monitoring/comparisons#pin-a-baseline).
+
+## The score history chart
+
+The chart next to the score ring shows how the score moved from one version to the next. Each point is one version.
+
+<Frame>
+![The score history chart with the hover card for Version 4, showing its date, a score of 91 and 10 issues](/images/monitoring/history/03-score-history.png)
+</Frame>
+
+- Hover over a point to see the version, its date, its score and its number of issues.
+- Click a point to open that version.
+
+To learn how the score is worked out, see [Issues](/monitoring/issues#the-score).
+
+## Activity logs
+
+**Activity logs** is a tab in a website project's sidebar, under **Reports**. It is a dated list of everything that happened on the site, newest first.
+
+<Frame>
+![The Activity logs tab with filters on the left and entries grouped under Today, Yesterday and an earlier day](/images/monitoring/history/04-activity-logs.png)
+</Frame>
+
+### What it records
+
+Use the list on the left to see one kind of entry. Only the kinds the site has entries for are listed, and each count covers the entries loaded so far.
+
+| Filter | What it shows | Example |
+| --- | --- | --- |
+| **Versions** | A new version was saved, or a deploy was detected. | "Version 6 saved: 2 pages changed." |
+| **Runs** | A check ran on the site. | "Checked 5 pages. Site score 88." |
+| **Checks** | A check started failing. | "Doubled word started failing on 1 page." |
+| **Fixes** | A check confirmed that a fix worked. | "Fix verified: Broken image." |
+| **Comments** | A person commented, or an agent found an issue. | "Priya Shah commented" |
+| **Approvals** | A person updated an approval. | |
+| **Reports** | A report is ready or was sent. | "The November 2026 report was sent to the client" |
+
+Entries are grouped by day, with the time of each one on the right. Click **Load more** at the bottom to read older entries.
+
+When several entries of the same kind happen close together, they are shown as one row, such as **2 checks started failing**. Click the row to open it in place.
+
+<Frame>
+![A grouped entry, 2 checks started failing, opened to show the two checks under it](/images/monitoring/history/05-activity-group.png)
+</Frame>
+
+Click an entry to go to what it is about. A version entry opens that version, and a report entry opens the report.
+
+### See the activity for one version
+
+<Steps>
+  <Step title="Open a version's comparison and click Activity for this version">
+    Click **Compare version** on the site's page, then click **Activity for this version** in the header.
+  </Step>
+  <Step title="Read the entries for that version">
+    Activity logs opens with a chip such as **Activity for version 6**, and lists only what happened on that version. Click the **x** on the chip to see all activity again.
+
+    <Frame>
+    ![Activity logs narrowed to version 6, with the Activity for version 6 chip and three entries](/images/monitoring/history/06-activity-for-version.png)
+    </Frame>
+  </Step>
+</Steps>
+
+### How versions and Activity logs differ
+
+| | Versions | Activity logs |
+| --- | --- | --- |
+| **What it is** | A saved state of the site. | A list of events on the site. |
+| **When one is added** | When a check finds that pages changed. | Every time something happens: a check run, a new version, a deploy, a failing check, a verified fix, a comment, an approval or a report. |
+| **What you can do with it** | Open it, read its score and issues, and compare it with another version. | Read what happened and when, and jump to the version or report an entry is about. |
+| **Where it is** | The site's page in Monitoring and the project's **Monitoring** tab. | The project's **Activity logs** tab. |
+
+<CardGroup cols={2}>
+  <Card title="Comparisons" icon="code-compare" href="/monitoring/comparisons">
+    See what changed between two versions of a site.
+  </Card>
+  <Card title="Issues" icon="triangle-exclamation" href="/monitoring/issues">
+    Read a version's score and its failing checks.
+  </Card>
+</CardGroup>
